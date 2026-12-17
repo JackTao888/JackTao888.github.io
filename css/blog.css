@@ -1,0 +1,111 @@
+/* =====================================================
+   Blog / write-up pages — Minimal Academic
+   ===================================================== */
+@import url('style.css');
+
+.post {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8rem clamp(20px, 5vw, 40px) 5rem;
+}
+
+.post-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 2.5rem;
+  transition: color 0.2s, gap 0.2s var(--ease);
+}
+.post-back:hover { color: var(--accent); gap: 0.65rem; }
+
+.post-flag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 1.1rem;
+}
+
+.post-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.8rem;
+}
+.post-tagline { font-size: 1.2rem; color: var(--accent); font-family: var(--serif); font-style: italic; margin-bottom: 1.5rem; }
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.post-meta a { color: var(--accent); text-decoration: none; }
+.post-meta a:hover { text-decoration: underline; }
+
+.post-body { font-size: 1.08rem; line-height: 1.85; color: var(--text); }
+.post-body h2 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; margin: 2.8rem 0 1rem; }
+.post-body h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 0.8rem; }
+.post-body p { margin-bottom: 1.3rem; color: var(--muted); }
+.post-body strong { color: var(--text); }
+.post-body ul, .post-body ol { margin: 0 0 1.4rem 1.3rem; color: var(--muted); }
+.post-body li { margin-bottom: 0.5rem; }
+.post-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+.post-body blockquote {
+  margin: 1.8rem 0;
+  padding: 0.4rem 0 0.4rem 1.4rem;
+  border-left: 3px solid var(--accent);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.post-figure { margin: 2rem 0; }
+.post-figure img { width: 100%; border: 1px solid var(--line-strong); border-radius: 2px; display: block; }
+.post-figure figcaption { font-family: var(--mono); font-size: 0.78rem; color: var(--faint); margin-top: 0.6rem; text-align: center; }
+
+.post-tags { margin: 2rem 0; }
+
+.callout {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  padding: 1.2rem 1.4rem;
+  border-radius: 2px;
+  margin: 1.8rem 0;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+.callout strong { color: var(--text); }
+
+.post-body .mono { font-family: var(--mono); }
+.post-body pre { font-family: var(--mono); }
+.post-body pre.mono { white-space: pre-wrap; word-break: break-word; }
+
+.draft-note {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--faint);
+}

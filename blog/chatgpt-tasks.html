@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ChatGPTTasks — Write-up · Ruijie Tao</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+  <article class="post">
+    <a href="../index.html#projects" class="post-back">← Back to projects</a>
+
+    <h1 class="post-title">ChatGPTTasks</h1>
+    <p class="post-tagline">Automated OpenAI Assistant batch processing.</p>
+
+    <div class="post-meta">
+      <span>Role · Developer</span>
+      <span>Stack · Python 3.11, OpenAI Assistants API, Pandas</span>
+    </div>
+
+    <div class="post-body">
+      <p>
+        <strong>ChatGPTTasks</strong> is a Python framework that automates the full lifecycle of
+        AI-assisted evaluation using OpenAI's Assistants API — from assistant creation to final
+        report compilation — so large batches of items can be processed without manual steps.
+      </p>
+
+      <h2>The workflow</h2>
+      <ol>
+        <li>Load configuration, Excel test sets, prompts and the API key.</li>
+        <li>Create an assistant with custom instructions and upload any needed files.</li>
+        <li>For each item, create a thread, post the message, run it, and wait for completion — handling tool calls when in function mode.</li>
+        <li>Collect outputs, compile results into Excel, and clean up assistants, threads and files.</li>
+      </ol>
+
+      <h2>Why it exists</h2>
+      <p>
+        It was built for educational content assessment, where the same evaluation has to run
+        over many articles. Packaging it with PyInstaller meant non-technical users could run
+        the whole pipeline from a single executable.
+      </p>
+
+      <div class="post-tags tag-list">
+        <span class="tag">Python 3.11</span><span class="tag">Assistants API</span>
+        <span class="tag">Pandas</span><span class="tag">PyInstaller</span>
+      </div>
+
+      <p class="draft-note">Draft write-up — I'll add the text-vs-function mode comparison and sample reports.</p>
+    </div>
+  </article>
+</body>
+</html>

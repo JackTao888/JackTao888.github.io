@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Building Idea2Prior — a deep-research engine · Ruijie Tao</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How Idea2Prior turns a one-sentence research idea into a ranked prior-art list — the three-block funnel, six retrieval-algorithm upgrades, and an honest cost & latency model." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+  <article class="post">
+    <a href="../index.html#projects" class="post-back">← Back to projects</a>
+
+    <span class="post-flag">Featured · JHU Research · Deep Dive</span>
+    <h1 class="post-title">Building Idea2Prior</h1>
+    <p class="post-tagline">Turning a one-sentence research idea into a ranked prior-art list — and the six retrieval-algorithm upgrades that made it principled.</p>
+
+    <div class="post-meta">
+      <span>Role · Research &amp; Development</span>
+      <span>Stack · Python · LiteLLM · OpenAlex · Semantic Scholar · Gradio</span>
+      <a href="https://arxiv.org/abs/2510.10909" target="_blank" rel="noreferrer">PaperArena →</a>
+      <a href="https://github.com/JackTao888" target="_blank" rel="noreferrer">GitHub →</a>
+    </div>
+
+    <div class="post-body">
+
+      <p>
+        A researcher types one sentence:
+      </p>
+      <blockquote>
+        "A cross-modal diffusion model conditioned on protein backbones for generating novel small-molecule binders."
+      </blockquote>
+      <p>
+        What should the next ten minutes look like? Not a list of 1,500 citations sorted by
+        date, and not a chat that invents plausible-sounding paper titles. The right answer is
+        a short, ranked list of <strong>real</strong> prior work, each entry with a cited
+        rationale for why it made the cut. That is the problem statement for
+        <strong>Idea2Prior</strong> — and this post is the honest story of how the engine is
+        built, plus the refinement cycle of six retrieval-algorithm upgrades layered on top.
+      </p>
+
+      <h2>What Idea2Prior does</h2>
+      <p>
+        At its core, Idea2Prior is a three-block funnel that narrows from a vague idea to five
+        defensible papers. It's built on the
+        <a href="https://arxiv.org/abs/2510.10909" target="_blank" rel="noreferrer">PaperArena</a>
+        benchmark and extended with idea-driven retrieval, staged verification, implementation
+        analysis and evolution mapping — all runnable from a local web UI, a CLI, or a notebook.
+      </p>
+
+      <figure class="post-figure">
+        <img src="../assets/projects/idea2prior-workspace.jpg" alt="Idea2Prior research workspace" />
+        <figcaption>The local workspace — enter an idea, pick a model for each stage, get a ranked Top-5 with evidence.</figcaption>
+      </figure>
+
+      <h3>Block 1 — Retrieve</h3>
+      <p>
+        The idea is first modeled into an <em>intent</em>, then we cast a wide net: the Expert
+        LLM recalls real seed papers, optional web search (SerpAPI / DuckDuckGo) adds more,
+        search queries are generated from the idea, and candidates are pulled from
+        <strong>OpenAlex</strong> in relevance buckets. We then expand through the
+        <strong>Semantic Scholar</strong> citation graph. A local BM25 score, cross-provider
+        reciprocal-rank fusion and a protected-seat policy keep the strongest candidates alive.
+      </p>
+
+      <h3>Block 2 — Score abstracts</h3>
+      <p>
+        The idea is decomposed into <em>facets</em>. A relevance prefilter does a coarse pass,
+        and then each surviving paper is graded on abstract evidence alone into a discrete
+        <span class="mono">coverage_level ∈ {0, 1, 2, 3}</span> — from "no overlap" to
+        "substantial overlap." This is the single largest module in the codebase (~2,000 lines)
+        and the heart of the quality signal.
+      </p>
+
+      <h3>Block 3 — Full-text refinement</h3>
+      <p>
+        For the top candidates we resolve and download PDFs, parse them with PyMuPDF, extract
+        the Introduction / Related-Work / Method sections, and build method and experiment
+        snippets with BM25. An <strong>Expert LLM</strong> then sees the shortlist plus up to
+        five PDF evidence packets and reranks to the final Top-5.
+      </p>
+
+      <p>
+        Underneath all three blocks sits a unified runtime: a request scheduler enforcing
+        RPM/TPM and concurrency limits, a run ledger that atomically writes every LLM
+        request/response pair to disk, retry-and-recover logic, and crash-safe JSON writes.
+        This is what makes runs reproducible and resumable.
+      </p>
+
+      <div class="callout">
+        <strong>One honest baseline number.</strong> Across 30 benchmark items the baseline
+        pipeline averaged <strong>8 minutes 53 seconds</strong> and <strong>≈388,000 tokens</strong>
+        per task. The deep-research products I compared against (ChatGPT, Gemini) averaged
+        ~5 minutes per task — but with opaque token accounting. Idea2Prior reached an aggregate
+        <strong>Hit@5 of 53.3%</strong> vs 43.3% (ChatGPT) and 36.7% (Gemini) on the first ten
+        queries of each tier.
+      </div>
+
+      <h2>Three patterns that triggered a refinement cycle</h2>
+      <p>
+        Before touching any code, I traced the pipeline end-to-end on a handful of EASY /
+        MEDIUM / HARD items. Three patterns kept showing up:
+      </p>
+      <ul>
+        <li>
+          <strong>Coverage-level collapses on the boundary.</strong> Many runs had 30–50 papers
+          tied at <span class="mono">coverage_level = 2</span>. Below that threshold the
+          effective ranker was <em>arrival order</em>, not relevance.
+        </li>
+        <li>
+          <strong>Position bias in Expert ranking.</strong> The Top-5 came from one 50-candidate
+          LLM call. On shuffled re-runs, Top-5 membership drifted by 1–2 items for about a third
+          of tasks — position was swamping the semantic signal.
+        </li>
+        <li>
+          <strong>1-hop citation expansion over-credits one-edge paths.</strong> A paper cited
+          by three seeds and a paper reached through a single edge from one seed received the
+          same "neighbor" treatment. Multi-seed convergence — arguably the strongest
+          bibliometric signal — was thrown away.
+        </li>
+      </ul>
+
+      <h2>The constraint: algorithms only</h2>
+      <p>
+        The rule for this cycle was that improvements must <strong>not</strong> change the LLM,
+        the embedding model, or the search provider. No swapping in a stronger model, no new
+        paid API. Every upgrade had to live <em>between</em> the existing I/O calls — better use
+        of the same LLM calls, better aggregation of signals already computed, better topology
+        for the retrieval graph, and local models that run offline. That constraint is exactly
+        why this is a principled refinement cycle rather than "throw a bigger model at it."
+      </p>
+
+      <h2>The six upgrades</h2>
+
+      <h3>1.1 · Listwise batch prefilter</h3>
+      <p>
+        The legacy prefilter asked the LLM a per-paper yes/no question, and its threshold
+        drifted across a run (early batches strict, later batches generous). I added a parallel
+        pass that scores up to <strong>20 papers at once on a 0–10 scale</strong> in a single
+        call, forcing the model into calibration mode. The continuous score is attached as an
+        auxiliary signal and survives the coverage-level discretization. The boolean gate stays;
+        the listwise score is a tiebreaker, never a hard dependency.
+      </p>
+
+      <h3>1.2 · Multi-criterion composite prescore</h3>
+      <p>
+        Instead of sorting by <span class="mono">coverage_level</span> alone, I combine five
+        normalized signals into one soft score:
+      </p>
+      <ul>
+        <li>coverage level (weight 0.40)</li>
+        <li>listwise score (0.20)</li>
+        <li>high-level facet overlap (0.15)</li>
+        <li>structural overlap (0.15)</li>
+        <li>saturating log-citation count (0.10)</li>
+      </ul>
+      <p>
+        Weights renormalize automatically, and any missing signal counts as zero. The prescore
+        becomes the primary sort key, is injected into the Expert's input pool as a hint, and
+        serves as the fallback sort if the Expert's output is missing or malformed. Cost delta:
+        zero — it's pure post-processing.
+      </p>
+
+      <h3>1.3 · Two-stage tournament Expert ranking</h3>
+      <p>
+        To break position bias, the single 50-candidate call becomes a tournament: candidates
+        are split into <strong>snake-seeded groups of 10</strong> (serpentine draft order so the
+        strongest don't cluster), five preliminary calls each pick their top 2, and a single
+        finals call ranks the Top-5 from the 10 survivors. Six small calls replace one large one;
+        per-call context shrinks ~5×.
+      </p>
+
+      <h3>2.2 · Local cross-encoder rerank</h3>
+      <p>
+        By the time a shortlist reaches the Expert it has only been filtered by lexical/discrete
+        signals, so vocabulary shift leaks through ("contrastive representation learning" vs
+        "self-supervised embeddings"). Before the Expert runs, a local
+        <span class="mono">ms-marco-MiniLM</span> cross-encoder re-scores the top 60 — no LLM
+        call, no network, runs on CPU. It <strong>reorders only, never prunes</strong>, and
+        degrades gracefully to the original order if the dependency is missing.
+      </p>
+
+      <h3>2.3 · Multi-aspect query decomposition + MMR</h3>
+      <p>
+        Asking for "6 search queries" in one flat prompt collapsed to near-duplicates —
+        effective diversity of about two axes. I force the LLM to decompose along five
+        orthogonal aspects — <strong>task, method, application, theoretical, contrast</strong> —
+        producing up to 10 raw queries, then trim to a diverse 6 with Maximum Marginal Relevance:
+      </p>
+      <blockquote>MMR(qᵢ, S) = λ · Jaccard(qᵢ, idea) − (1 − λ) · maxⱼ Jaccard(qᵢ, qⱼ)</blockquote>
+      <p>λ = 0.65 by default — mostly relevance, enough diversity to hit different OpenAlex shards.</p>
+
+      <h3>2.4 · 2-hop citation + Personalized PageRank</h3>
+      <p>
+        To credit multi-seed convergence, I add a second citation hop and run power-iteration
+        <strong>Personalized PageRank</strong> on the combined graph, with the restart vector
+        concentrated on the seeds (damping 0.85, 30 iterations, implemented in pure Python with
+        no numpy dependency). Mass flows outward along citation edges, so a paper reached from
+        three seeds naturally outranks one reached from a single seed. The top 15 non-seed nodes
+        are promoted back into the candidate pool through the normal upsert path. No LLM cost —
+        pure graph math.
+      </p>
+
+      <h2>The compatibility contract</h2>
+      <p>
+        All six features share one strict contract, and it mattered more than any single
+        algorithm:
+      </p>
+      <ul>
+        <li><strong>Defaults off.</strong> With flags off, legacy runs are byte-identical.</li>
+        <li><strong>Graceful degradation.</strong> A missing dependency or failed call makes the feature skip itself; the pipeline continues on the legacy path.</li>
+        <li><strong>Audit ledger.</strong> Every opt-in step emits a labeled event so ablations can be reconstructed after the fact.</li>
+        <li><strong>Parameter-exposed, not hard-coded.</strong> Batch size, MMR λ, damping, top-K — every heuristic is a config knob.</li>
+      </ul>
+      <p>
+        This is why I can leave flags on in every config without fear: if 2.4 has no Semantic
+        Scholar key, it silently no-ops instead of crashing.
+      </p>
+
+      <h2>What it costs and how fast it runs</h2>
+      <p>
+        Because I couldn't afford a full end-to-end re-run under every flag combination, I built
+        a reproducible <strong>AWS Bedrock cost model</strong> instead (a dependency-free script
+        with 10 sanity-bound tests). Across 11 model presets, the full 90-task benchmark ranges
+        from <strong>$2.07</strong> (all Nova Micro) to <strong>$271.84</strong> (all Llama 3.1
+        405B) on on-demand pricing. My recommended balanced preset — Nova Pro for scoring, Nova
+        Micro for the light role, Claude 3.5 Sonnet for the final ranking — costs
+        <strong>$74 with Tier-2 off, $84 with Tier-2 on</strong> for the whole benchmark.
+      </p>
+      <p>
+        The Tier-2 overhead is a uniform <strong>~14% token increase</strong> per task, and on
+        latency, with a (free) Semantic Scholar API key the whole Tier-2 stack adds
+        <strong>under 6%</strong> to the 8m53s baseline. The wall-clock is dominated by PDF
+        download and parsing (40–55%) and abstract scoring (20–30%), not by the new algorithms.
+      </p>
+      <pre class="mono" style="background:var(--surface-2);border:1px solid var(--line);border-radius:2px;padding:1rem;overflow:auto;font-size:0.85rem;">python scripts/bedrock_cost_estimate.py --queries 90 --tier2-on</pre>
+
+      <h2>What I deliberately did <em>not</em> do</h2>
+      <p>Being honest about scope matters as much as the results:</p>
+      <ul>
+        <li>No model / embedding / search-provider change — by scope.</li>
+        <li>No full re-run of the 90-item benchmark across flag combinations (~$200 and 11h wall-clock per combination).</li>
+        <li>No agentic / tree-of-thought / self-refine — deferred as Tier 3.</li>
+        <li>No NDCG@5 / MRR instrumentation — that needs gold relevance grades, which is dataset-level work.</li>
+      </ul>
+      <p>These are the next post, not failures.</p>
+
+      <h2>Takeaways</h2>
+      <ol>
+        <li>The best retrieval gains in this cycle came from <strong>restructuring aggregation</strong>, not from more model power.</li>
+        <li><strong>Feature flags are leverage.</strong> Six orthogonal switches mean I can run principled ablations the moment a budget appears.</li>
+        <li><strong>Graceful degradation beat any single algorithm.</strong> Because every opt-in step fails safe, I can keep them all on everywhere.</li>
+      </ol>
+      <p>
+        The refinement cycle shipped as <strong>opt-in features with 47 new unit tests</strong>,
+        taking the public suite from 391 to 438 passing — while keeping legacy behavior
+        byte-identical. That, more than any headline number, is the result I'm proud of.
+      </p>
+
+      <div class="post-tags tag-list">
+        <span class="tag">Python</span><span class="tag">LLM pipelines</span><span class="tag">LiteLLM</span>
+        <span class="tag">OpenAlex</span><span class="tag">Semantic Scholar</span><span class="tag">PageRank</span>
+        <span class="tag">Cross-encoder</span><span class="tag">Gradio</span>
+      </div>
+
+      <p class="draft-note">
+        Based on the project's internal design docs (refinement plan, Tier-1/Tier-2 algorithm
+        notes, Bedrock cost model and latency analysis). I'll keep expanding this with the
+        Mermaid architecture diagram and per-feature ablation numbers once the benchmark budget lands.
+      </p>
+    </div>
+  </article>
+</body>
+</html>

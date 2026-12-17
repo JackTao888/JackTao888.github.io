@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Heart Echo — Write-up · Ruijie Tao</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+  <article class="post">
+    <a href="../index.html#projects" class="post-back">← Back to projects</a>
+
+    <h1 class="post-title">Heart Echo</h1>
+    <p class="post-tagline">An AI-powered anonymous mental-health companion.</p>
+
+    <div class="post-meta">
+      <span>Role · Lead Developer</span>
+      <span>Event · Hack4Humanity 2025</span>
+      <a href="https://github.com/JackTao888/H4H2025-HeartEcho" target="_blank" rel="noreferrer">GitHub →</a>
+    </div>
+
+    <div class="post-body">
+      <blockquote>Making emotional support accessible to all — so every time someone speaks up, there's a warm response.</blockquote>
+
+      <h2>Why we built it</h2>
+      <p>
+        Mental health affects people across every walk of life: around 280 million people
+        worldwide live with depression, and in 2022 over 49,000 people in the US died by
+        suicide. <strong>Heart Echo</strong> was built to create a safe, supportive, inclusive
+        space where anyone can express their feelings — joyful or difficult — and find a
+        compassionate community and a non-judgmental AI to talk to.
+      </p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Express your feelings:</strong> share thoughts and emotions in a supportive, anonymous environment.</li>
+        <li><strong>Engage &amp; connect:</strong> interact through comments and build meaningful conversations.</li>
+        <li><strong>AI chat support:</strong> talk to a friendly, non-judgmental AI for a conversation or advice.</li>
+        <li><strong>Real-time feed:</strong> stay connected through a continuously updating stream of community posts.</li>
+      </ul>
+
+      <h2>How it's built</h2>
+      <p>
+        We started with a design phase — defining core and stretch features and the database
+        schema, managing tasks in Notion. The frontend uses <strong>React, Next.js, Tailwind
+        CSS and TypeScript</strong> for a responsive, accessible interface. The backend is
+        <strong>Python, Flask and MySQL</strong>, with data flowing over a REST API. The AI
+        companion's responses were improved by iteratively optimizing prompts on ChatGPT.
+      </p>
+
+      <h2>What we learned</h2>
+      <p>
+        Our biggest challenge was environment configuration — we postponed frontend–backend
+        integration and hit compatibility issues late. Being able to debug together in person
+        made the difference. It was a great introduction to practical full-stack development
+        under a tight deadline, and to agile teamwork.
+      </p>
+
+      <div class="callout">
+        <strong>What's next.</strong> A mobile app for easier access, multilingual support for a
+        global audience, curated mental-health resources with professionals, and
+        interest-based community groups for deeper connection.
+      </div>
+
+      <div class="post-tags tag-list">
+        <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span>
+        <span class="tag">Flask</span><span class="tag">MySQL</span><span class="tag">OpenAI</span>
+      </div>
+
+      <p class="draft-note">Draft write-up — I'll add screenshots and the recommendation-algorithm details.</p>
+    </div>
+  </article>
+</body>
+</html>

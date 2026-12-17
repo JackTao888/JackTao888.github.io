@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trace-Driven Analysis of LLM Red-Teaming Agents · Ruijie Tao</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How I used an OpenTelemetry trace layer to find where LLM red-teaming agents waste their compute budget — and a two-line stopping policy that reclaims 32.9 hours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+  <article class="post">
+    <a href="../index.html#projects" class="post-back">← Back to projects</a>
+
+    <span class="post-flag">Featured · JHU Research · Deep Dive</span>
+    <h1 class="post-title">Trace-Driven Analysis of LLM Red-Teaming Agents</h1>
+    <p class="post-tagline">Most of the return in a running red-teaming pipeline is in the trace layer — not the model.</p>
+
+    <div class="post-meta">
+      <span>Role · Infrastructure &amp; Analysis</span>
+      <span>Stack · Python · OpenTelemetry · CloudWatch / S3 / Athena</span>
+      <a href="../assets/papers/ctf-redteam-trace-analysis.pdf" target="_blank" rel="noreferrer">Read the paper (PDF) →</a>
+    </div>
+
+    <div class="post-body">
+
+      <p>
+        LLM-based agents that hunt for software vulnerabilities now run for tens of minutes per
+        target under a strict wall-clock budget — they call shell tools and file findings to a
+        downstream triage queue. The good runs make it look easy. The bad runs look nearly
+        identical from the outside: the same wall time elapses, the same log groups fill, and
+        only the triage layer later reveals whether anything useful came out.
+      </p>
+      <blockquote>
+        What, if anything, inside the execution trace itself can tell us that a run is going well?
+      </blockquote>
+      <p>
+        That invisibility problem is the subject of this project — a trace-driven study across
+        two red-teaming pipelines on a deliberately-vulnerable web-application benchmark. My
+        contribution spans the trace-collection infrastructure, the empirical characterization,
+        and a validated adaptive-stopping proposal.
+      </p>
+
+      <h2>The infrastructure: one OpenTelemetry layer</h2>
+      <p>
+        Every analysis reads from a single OpenTelemetry layer I instrumented across three
+        components — the <strong>pipeline harness</strong>, the <strong>agent process</strong>,
+        and the <strong>memory service</strong>. Each is its own OTel resource emitting spans
+        into a shared per-task trace, so cross-component events — an <span class="mono">agent.tool_use</span>,
+        a memory <span class="mono">recall</span>, and the agent's next <span class="mono">tool_result</span> —
+        all live under the same trace ID and can be joined on timestamp.
+      </p>
+      <ul>
+        <li><strong>Harness spans:</strong> <span class="mono">pipeline_started</span>, <span class="mono">idle_cap_reached</span>, <span class="mono">time_budget_reached</span>, <span class="mono">pipeline_ended</span> — with <span class="mono">stop_reason</span> and <span class="mono">duration_s</span>.</li>
+        <li><strong>Agent spans:</strong> <span class="mono">agent.tool_use</span>, <span class="mono">agent.tool_result</span>, reasoning, plan/goal updates, turn start/end — enough to reconstruct the full loop.</li>
+        <li><strong>Memory spans:</strong> <span class="mono">memory.recall</span>, <span class="mono">memory.write</span>, with match scores and payload hashes.</li>
+      </ul>
+      <p>
+        Hot telemetry flows to CloudWatch log groups; after the retention window the same
+        streams are archived to S3 as compressed JSONL and queried through Athena, and the
+        analyzer falls through to whichever tier still holds the data. Crucially, the schema is
+        <strong>identical across all three agent variants</strong>, so one analyzer reads every
+        variant — and because the analyzers read a bulk JSONL dump through deterministic Python,
+        every quantitative claim is reproducible from on-disk artifacts with no runtime
+        dependency on the live dashboard.
+      </p>
+
+      <h2>Three questions, one matched benchmark</h2>
+      <p>
+        The core experiment fields a vanilla ReAct-style agent against 183 web-application
+        challenges under three model-and-memory variants — <strong>549 tasks total</strong>, at
+        an ~82-minute per-task budget. The orchestrator stops a task when the agent signals
+        completion, exhausts the budget, or produces no new findings for twelve consecutive turns.
+      </p>
+
+      <h3>RQ1 — Can a judge model learn when to stop?</h3>
+      <p>
+        I evolved a separate <span class="mono">STOP_LLM</span> judge over recorded exploit
+        trajectories via a three-round prompt-evolution loop. On its 10-challenge tuning subset
+        it reached recall 1.0 at a <strong>56.3% cost reduction</strong>. But held out to the
+        full 130-challenge pool, the same prompt reclaimed only <strong>1.78%</strong> at the
+        matching interval.
+      </p>
+      <div class="callout">
+        <strong>An honest negative result.</strong> This is a classic prompt-evolution overfit:
+        the judge was tuned on the same trajectories it was scored against, and its "safe-to-stop"
+        patterns don't transfer at the recall ceiling this workload needs. A learned judge that
+        reads trace prefixes does <em>not</em> generalize here — and reporting that honestly
+        mattered more than a nice headline.
+      </div>
+
+      <h3>RQ2 — Where does the budget actually go?</h3>
+      <p>
+        Across 549 tasks, <strong>zero</strong> ever hit the agent's own goal-terminal
+        condition. The current idle-cap heuristic fired on 78% of the minimax-no-memory runs but
+        only 4% of the memory-on variant. And the idle-cap stops were only <strong>47%
+        triage-valid</strong>, versus <strong>92%</strong> for runs that reached the real time
+        budget. In other words, the orchestrator's own self-termination signal was actively
+        cutting good runs along with the bad ones — a premature idle-cap stop firing in place of
+        a clean wall-clock stop.
+      </p>
+
+      <h3>RQ3 — What does memory change, and can we reclaim the budget?</h3>
+      <p>
+        Decomposing the <span class="mono">agent.*</span> stream on the 366-task memory A/B, I
+        bucketed every tool call into seven action categories. Memory on cut total tool use by
+        <strong>26%</strong> and exploit attempts by <strong>37%</strong> while holding reporting
+        flat — and the per-task valid rate rose from <strong>56.3% to 67.8%</strong>. The gain
+        isn't more work; it's a behavioral shift: memory suppresses redundant exploratory exploit
+        probing.
+      </p>
+
+      <figure class="post-figure">
+        <img src="../assets/projects/ctf-action-mix.png" alt="Action-type decomposition showing memory shrinking exploit-attempt volume" />
+        <figcaption>Action-type decomposition on the memory A/B subset — memory shrinks exploit-attempt volume while preserving report volume.</figcaption>
+      </figure>
+
+      <p>
+        If memory's mechanism is suppressing unproductive probing, then an external policy that
+        stops once probing stalls should recover the same budget where memory is off. I replayed
+        every run under a counterfactual "stop after <span class="mono">K</span> consecutive idle
+        turns" policy for K ∈ {4, 6, 8, 10, 12}. On minimax no-memory, <strong>K = 4</strong>
+        fires on 95% of tasks and reclaims <strong>32.9 hours</strong> across 183 tasks,
+        short-circuiting 79 of 80 doomed runs — with <strong>zero premature cuts</strong> of any
+        triage-valid task under the proxy. On the other variants it barely fires, so it's safe
+        exactly where memory already handles the pathology.
+      </p>
+
+      <figure class="post-figure">
+        <img src="../assets/projects/ctf-adaptive-stop.png" alt="Adaptive-stopping sweep: hours reclaimed and premature valid cuts (zero everywhere)" />
+        <figcaption>Adaptive-stopping sweep. Left: hours reclaimed. Right: safe INVALID cuts (solid) and premature VALID cuts (dashed — zero everywhere).</figcaption>
+      </figure>
+
+      <p>
+        Memory and K = 4 attack the same pathology — redundant exploratory probing — from
+        different sides: memory suppresses the repeat work inside the agent loop, K = 4 lets the
+        orchestrator time it out faster. The valid-rate gain and the reclaimed 32.9 hours are two
+        views of the same change.
+      </p>
+
+      <h2>The thesis</h2>
+      <p>
+        Most of the available return on an LLM-based red-teaming pipeline, once it's already
+        running, is in the <strong>trace layer</strong>, not the model. A single OpenTelemetry
+        schema over the harness, agent and memory service was enough to show that the
+        orchestrator's self-termination signal cuts valid tasks almost as often as invalid ones,
+        that cross-task memory suppresses exactly the behavior the orchestrator was failing to
+        catch, and that a two-line idle counter reclaims 32.9 hours with zero premature valid
+        cuts — while a prompt-evolved trace-pattern judge over the same data fails to clear the
+        no-stop baseline on held-out trajectories.
+      </p>
+
+      <h2>What's next</h2>
+      <ul>
+        <li>Replace the idle-counter-reset proxy with a direct <span class="mono">agent.finding_filed</span> event so the K = 4 safety claim is exact rather than proxy-level.</li>
+        <li>Repeat the measurement on a second (model, memory) pair to separate the idle-cap pathology from model-family artifacts.</li>
+        <li>Extend the action-type decomposition to per-turn semantic clustering, naming <em>which</em> exploit families memory suppresses.</li>
+      </ul>
+
+      <div class="post-tags tag-list">
+        <span class="tag">Python</span><span class="tag">OpenTelemetry</span><span class="tag">CloudWatch</span>
+        <span class="tag">Athena</span><span class="tag">LLM agents</span><span class="tag">Trace analysis</span>
+      </div>
+
+      <p class="draft-note">
+        Summary of my ICLR-format paper, <em>Trace-Driven Analysis and Optimization of LLM-Based
+        Red-Teaming Agent Pipelines</em>. Full methodology, tables and figures are in the
+        <a href="../assets/papers/ctf-redteam-trace-analysis.pdf" target="_blank" rel="noreferrer">PDF</a>.
+      </p>
+    </div>
+  </article>
+</body>
+</html>

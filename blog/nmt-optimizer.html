@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NMT Throughput Optimizer — Write-up · Ruijie Tao</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+  <article class="post">
+    <a href="../index.html#projects" class="post-back">← Back to projects</a>
+
+    <h1 class="post-title">NMT Throughput Optimizer</h1>
+    <p class="post-tagline">A hybrid translation acceleration plugin.</p>
+
+    <div class="post-meta">
+      <span>Role · Backend / Systems</span>
+      <span>Stack · Flask, Nginx, Linux multithreading, Sockets</span>
+    </div>
+
+    <div class="post-body">
+      <p>
+        This project added a custom plugin to a neural-machine-translation (NMT) pipeline to
+        significantly boost throughput, focusing on the overhead of handling many small
+        translation requests.
+      </p>
+
+      <h2>The idea</h2>
+      <p>
+        Instead of sending each short translation as its own socket request, the plugin
+        <strong>aggregates many of them into a single request package</strong> for the NMT
+        module via a queue mechanism — amortizing per-request overhead and raising effective
+        throughput.
+      </p>
+
+      <h2>Implementation</h2>
+      <ul>
+        <li>Integrated with <strong>Flask &amp; Nginx</strong> for end-to-end routing and serving.</li>
+        <li>Used <strong>Linux multithreading</strong> with mutex locks and condition variables for inter-thread synchronization around the shared queue.</li>
+        <li>Collaborated on system design and completed final integration testing with the team.</li>
+      </ul>
+
+      <div class="post-tags tag-list">
+        <span class="tag">Flask</span><span class="tag">Nginx</span>
+        <span class="tag">Sockets</span><span class="tag">Multithreading</span>
+      </div>
+
+      <p class="draft-note">Draft write-up — I'll add throughput benchmarks and the queue-batching diagram.</p>
+    </div>
+  </article>
+</body>
+</html>

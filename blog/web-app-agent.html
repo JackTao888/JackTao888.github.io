@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WAA — Web-App Agent · Write-up · Ruijie Tao</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+  <article class="post">
+    <a href="../index.html#projects" class="post-back">← Back to projects</a>
+
+    <span class="post-flag">In progress</span>
+    <h1 class="post-title">WAA — Web-App Agent</h1>
+    <p class="post-tagline">An autonomous coding agent that builds web apps from natural language.</p>
+
+    <div class="post-meta">
+      <span>Role · Design &amp; Implementation</span>
+      <span>Stack · Python, Gemini, Playwright, Supertest</span>
+    </div>
+
+    <div class="post-body">
+      <p>
+        <strong>WAA</strong> is an LLM-powered coding agent that reads a natural-language
+        requirement, writes code, runs tests and iterates until the application works. It
+        started as a course project and I'm building it toward something genuinely usable.
+      </p>
+
+      <h2>The core loop</h2>
+      <p>
+        At the centre is an agentic loop: load the tool registry, assemble the system and user
+        prompts, query the model, parse and execute tool calls, feed results back, and repeat
+        until the task is done or a budget is hit. State and conversation history are managed
+        explicitly so the agent can reason across many turns.
+      </p>
+
+      <h2>Tools — the agent's hands</h2>
+      <ul>
+        <li><strong>File system:</strong> read, write, edit, delete, mkdir, rmdir, ls, tree — inside a sandboxed working directory.</li>
+        <li><strong>Planning:</strong> a TODO tool to add, list, complete and remove tasks so long jobs stay organized.</li>
+        <li><strong>Dev server:</strong> lifecycle control to start and stop the app under construction.</li>
+        <li><strong>Testing:</strong> Supertest for API-level checks and Playwright for browser automation, so the agent can actually verify its own work.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Current status.</strong> The present version is a clean, minimal demo — enough
+        to scaffold a personal site or a chat room end to end. It is not yet an industry-grade
+        product; the write-up below is the roadmap I'm actively working through.
+      </div>
+
+      <h2>Roadmap</h2>
+      <p>These are the features I'm adding to turn the prototype into a real agent:</p>
+      <ul>
+        <li><strong>Planning &amp; recovery:</strong> multi-step planning with self-reflection, automatic error diagnosis, and retry/rollback.</li>
+        <li><strong>Richer tools:</strong> git operations, package management, database migrations, and a search/read-docs tool.</li>
+        <li><strong>Memory:</strong> persistent long-horizon memory and project context that survives across sessions.</li>
+        <li><strong>Parallelism:</strong> spawning scoped sub-agents for independent subtasks.</li>
+        <li><strong>Budgeting:</strong> a cost/latency scheduler that picks models per step.</li>
+        <li><strong>Human-in-the-loop:</strong> a review-and-approve UI with diffs before changes land.</li>
+      </ul>
+
+      <div class="post-tags tag-list">
+        <span class="tag">Python</span><span class="tag">Agentic loop</span><span class="tag">Tool-calling</span>
+        <span class="tag">Playwright</span><span class="tag">Supertest</span><span class="tag">Gemini</span>
+      </div>
+
+      <p class="draft-note">Draft write-up — I'll add architecture diagrams and demo recordings as the roadmap lands.</p>
+    </div>
+  </article>
+</body>
+</html>

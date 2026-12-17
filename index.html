@@ -2,1226 +2,537 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Ruijie Tao – coder</title>
+  <title>Ruijie Tao — AI / ML Researcher & Engineer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ruijie Tao — CS @ Johns Hopkins, Applied Math @ UCSB. NLP, LLMs, agentic systems and full-stack engineering. Research & projects." />
 
-  <!-- Webfont -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- MATRIX BACKGROUND -->
-  <canvas id="matrixCanvas"></canvas>
-  <div class="matrix-blur"></div>
-  
-  <canvas id="hero-canvas"></canvas>
 
-  <div class="page">
-    <!-- TOP NAV -->
-    <header class="nav">
-      <div class="nav-left">
-        <div class="nav-brand"> Ruijie Tao</div>
-      </div>
-      <nav class="nav-right">
-        <div class="nav-item-dropdown">
-          <a href="#about">About</a>
-          <div class="nav-dropdown">
-            <div class="dropdown-item">
-              <div>
-                <div class="dropdown-title">Subsection 1</div>
-                <div class="dropdown-desc">Description for subsection 1</div>
-              </div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 2</div>
-              <div class="dropdown-desc">Description for subsection 2</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 3</div>
-              <div class="dropdown-desc">Description for subsection 3</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 4</div>
-              <div class="dropdown-desc">Description for subsection 4</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <div class="nav-item-dropdown">
-          <a href="#work">Work</a>
-          <div class="nav-dropdown">
-            <div class="dropdown-item">
-              <div>
-                <div class="dropdown-title">Subsection 1</div>
-                <div class="dropdown-desc">Description for subsection 1</div>
-              </div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 2</div>
-              <div class="dropdown-desc">Description for subsection 2</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 3</div>
-              <div class="dropdown-desc">Description for subsection 3</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 4</div>
-              <div class="dropdown-desc">Description for subsection 4</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <div class="nav-item-dropdown">
-          <a href="#project">Projects</a>
-          <div class="nav-dropdown">
-            <div class="dropdown-item">
-              <div>
-                <div class="dropdown-title">Subsection 1</div>
-                <div class="dropdown-desc">Description for subsection 1</div>
-              </div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 2</div>
-              <div class="dropdown-desc">Description for subsection 2</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 3</div>
-              <div class="dropdown-desc">Description for subsection 3</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 4</div>
-              <div class="dropdown-desc">Description for subsection 4</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <div class="nav-item-dropdown">
-          <a href="#publications">Publications</a>
-          <div class="nav-dropdown">
-            <div class="dropdown-item">
-              <div>
-                <div class="dropdown-title">Subsection 1</div>
-                <div class="dropdown-desc">Description for subsection 1</div>
-              </div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 2</div>
-              <div class="dropdown-desc">Description for subsection 2</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 3</div>
-              <div class="dropdown-desc">Description for subsection 3</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 4</div>
-              <div class="dropdown-desc">Description for subsection 4</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <div class="nav-item-dropdown">
-          <a href="#contact">Contact</a>
-          <div class="nav-dropdown">
-            <div class="dropdown-item">
-              <div>
-                <div class="dropdown-title">Subsection 1</div>
-                <div class="dropdown-desc">Description for subsection 1</div>
-              </div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 2</div>
-              <div class="dropdown-desc">Description for subsection 2</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 3</div>
-              <div class="dropdown-desc">Description for subsection 3</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="dropdown-item">
-              <div class="dropdown-title">Subsection 4</div>
-              <div class="dropdown-desc">Description for subsection 4</div>
-              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </nav>
-    </header>
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-brand">Ruijie Tao<span class="dot">.</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-social">
+      <a href="https://github.com/JackTao888" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/ruijie-tao" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </header>
 
-    <!-- HERO -->
-    <main class="hero">
-      <section class="hero-text hero-parallax">
-        <div class="label">Creative Developer</div>
+  <!-- ============ HERO ============ -->
+  <main class="hero wrap" id="top">
+    <div class="hero-inner">
+      <section class="hero-text reveal">
+        <div class="label">AI / ML Researcher · Full-Stack Engineer</div>
         <h1 class="hero-title">
-          Contributing to next <span style="white-space:nowrap;">GenAI.</span>
+          Turning research ideas into systems people can <span class="accent">actually run</span>.
         </h1>
         <p class="hero-subtitle">
-          Computer Science @JHU | Applied Math @UCSB | Focus on NLP & LLM | Software Development.
+          Computer Science @ Johns Hopkins · Applied Math @ UCSB. I work across NLP, large
+          language models and agentic systems — from retrieval pipelines and data synthesis
+          to full-stack products.
         </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="#publications" class="btn btn-ghost">Publications</a>
+        </div>
 
         <div class="hero-meta">
           <div>
             <span class="label-small">Based in</span>
-            <span>Baltimore, MD 🌍</span>
+            <span>Baltimore, MD</span>
           </div>
           <div>
-            <span class="label-small">Available for</span>
-            <span>Internships & fulltime & collaborations</span>
+            <span class="label-small">Open to</span>
+            <span>Internships · Full-time · Research</span>
           </div>
           <div>
             <span class="label-small">Focus</span>
-            <span>NLP, LLM, GenAI, Full Stack</span>
+            <span>NLP · LLM · Agents</span>
           </div>
         </div>
       </section>
 
-      <aside class="hero-aside hero-parallax">
-        <div class="badge">PORTFOLIO · 2025</div>
-        <div class="binary">
-          1 0 0 1 0 0 1 1 0 1 1 1 1 1 0<br />
-          1 0 1 0 0 1 1 0 1 0 0 0  1 0 1<br />
-          0 0 1 1 1 0 1 1 1 1 1 0 0 1 0<br />
-          1 0 1 0 0 1 1 0 1 0 0 0 0 0 1<br />
-          1 0 1 0 0 1 1 0 1 0 0 0 1 0 1
+      <aside class="hero-visual reveal">
+        <div class="hero-portrait">
+          <img src="./profile_img.jpg" alt="Ruijie Tao" />
         </div>
-        <div class="since">
-          Coding since 2019<br />
-          
-        </div>
+        <div class="hero-badge"><span class="dot"></span> Coding since 2019</div>
       </aside>
-      <div class="hero-image-circle hero-parallax">
-        <img src="./profile_img.jpg" alt="Profile" />
-      </div>
-    </main>
+    </div>
+  </main>
 
-    <!-- BOTTOM BAR -->
-    <footer class="footer">
-      <div class="footer-right">
-        <a href="mailto:taoruijie666 at gmail dot com" id="contact">Email</a>
-        <a href="https://github.com/JackTao888" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/ruijie-tao" target="_blank" rel="noreferrer">LinkedIn</a>
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">01 — About</span>
+        <h2 class="section-title">A short introduction</h2>
       </div>
-    </footer>
-  </div>
 
-  <!-- SCROLLABLE CONTENT SECTION -->
-  <section class="scroll-section" id="about">
-    <div class="about-content-layout">
-    <!--
-    <div class="text-window">
-      <h2>About</h2>
-      <p>
-        I'm a creative developer passionate about pushing the boundaries of technology and design. 
-        My work spans across computer science, applied mathematics, and the exciting realm of 
-        next-generation AI systems.
-      </p>
-      <p>
-        With a focus on NLP and Large Language Models, I explore the intersection of creativity 
-        and computation, building software that bridges the gap between human intuition and 
-        machine intelligence.
-      </p>
-      <p>
-        Currently pursuing Computer Science at JHU and Applied Math at UCSB, I'm constantly 
-        learning and contributing to the future of AI-driven solutions.
-      </p>
-      </div>
-      -->
-      
-      <!-- CV Display Section -->
-      <div class="cv-viewer-container">
-        <div class="cv-header">
-          <h3>Resume</h3>
-          <button class="cv-download-btn" onclick="downloadCV()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            Download PDF
-          </button>
+      <div class="about-grid">
+        <div class="about-blurb reveal">
+          <p>
+            I'm a developer and researcher focused on applied AI. My recent work spans
+            idea-driven literature retrieval, graph-regulated data synthesis for research
+            agents, value-alignment for LLMs, and LLM-powered products.
+          </p>
+          <p class="small">
+            I like taking a problem from research prototype to something people can run:
+            designing the pipeline, building the full stack, and measuring it honestly. I
+            care about reproducibility, clean engineering, and clear writing — which is why
+            every project here links to a longer write-up.
+          </p>
         </div>
-        
-        <div class="cv-content" id="cvDisplay">
-          <!-- CV content will be loaded here -->
-          <div class="cv-loading">Loading resume...</div>
+
+        <div class="about-side reveal">
+          <h4>Education</h4>
+          <div class="edu-item">
+            <div class="deg">M.S. Computer Science</div>
+            <div class="sch">Johns Hopkins University</div>
+            <div class="yr">2025 — present</div>
+          </div>
+          <div class="edu-item">
+            <div class="deg">B.S. Applied Mathematics</div>
+            <div class="sch">UC Santa Barbara</div>
+            <div class="yr">2022 — 2025</div>
+          </div>
+          <a href="javascript:window.print()" class="link-arrow resume-link">Download résumé →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- THIRD PAGE SECTION -->
-  <section class="page-section" id="work">
-    <div class="page-content-layout">
-      <!-- Left side: Icon/Graph -->
-      <div class="icon-container">
-        <img src="empty_recent_v3.webp" alt="Document history icon" class="graph-icon" />
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">02 — Experience</span>
+        <h2 class="section-title">Where I've worked</h2>
+        <p class="section-sub">Machine learning and backend engineering roles across production RAG, agent infrastructure and LLM data pipelines.</p>
       </div>
 
-      <!-- Right side: 3 text blocks with improved timeline layout -->
-      <div class="text-blocks-container">
-        <div class="text-block-item">
-          <div class="text-block">
-            <h3>Document History</h3>
-            <p>Track and manage versions with comprehensive timeline features.</p>
-          </div>
-        </div>
-        <div class="text-block-item">
-          <div class="text-block">
-            <h3>Version Control</h3>
-            <p>Efficient system for managing document revisions and changes.</p>
-          </div>
-        </div>
-        <div class="text-block-item">
-          <div class="text-block">
-            <h3>Time Tracking</h3>
-            <p>Monitor document lifecycle and modification history over time.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="exp-list">
 
-  <!-- FOURTH PAGE SECTION - Heart Echo Project -->
-  <section class="page-section" id="project">
-    <div class="project-page-container">
-      
-      <!-- Project Header -->
-      <div class="project-header-full">
-          <h2>Heart Echo</h2>
-          <h3>AI-Powered Anonymous Mental Health Companion</h3>
-      </div>
-
-      <div class="project-content-split">
-        <!-- Left Side: Info & Tech & Contributors -->
-        <div class="project-info-side">
-          
-            <div class="glass-card project-intro">
-            <p>
-                  Mental health is a critical global issue affecting millions. <strong>Heart Echo</strong> is an innovative AI-powered 
-                  companion leveraging natural language processing to provide anonymous, accessible emotional support.
+        <article class="exp-item reveal">
+          <div class="exp-when">2026.05 — 2026.08</div>
+          <div class="exp-main">
+            <h3 class="exp-role">Machine Learning Engineer <span class="exp-co">· New Tranx Tech Co.</span></h3>
+            <p class="exp-desc">
+              Improved a production RAG system with multi-path retrieval, context compression
+              (entity/relation extraction + kNN) and a React streaming interface — semantic
+              compression raised coverage by 8% and cut answer degradation from 22% to 12%.
+              Separately re-engineered the agent harness's PDF OCR pipeline on MinerU with
+              multi-threaded recognition and native-vs-scanned detection, improving throughput
+              by 75% and reducing OCR errors across several document types.
             </p>
-            <p>
-                  Built with modern web technologies, the platform ensures secure, scalable, and empathetic interactions 
-                  bridging the gap between human needs and machine intelligence.
-                </p>
-                
-                <div class="project-links-row">
-                   <a href="https://github.com/JackTao888/H4H2025-HeartEcho" target="_blank" rel="noreferrer" class="project-btn">
-                     <span>View on GitHub</span>
-                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-            </a>
-          </div>
-        </div>
-
-            <div class="tech-stack-compact">
-                 <div class="tech-pill">
-                    <span class="tech-cat">Frontend</span>
-                    <span class="tech-val">Next.js • Tailwind</span>
-            </div>
-                 <div class="tech-pill">
-                    <span class="tech-cat">Backend</span>
-                    <span class="tech-val">Flask • Python</span>
-            </div>
-                 <div class="tech-pill">
-                    <span class="tech-cat">Data</span>
-                    <span class="tech-val">MySQL • REST API</span>
-            </div>
-                 <div class="tech-pill">
-                    <span class="tech-cat">AI Engine</span>
-                    <span class="tech-val">OpenAI • Prompt Eng</span>
-                 </div>
-            </div>
-
-            <!-- Contributors (Moved Here) -->
-            <div class="contributors-compact">
-              <h4>Contributors</h4>
-              <div class="contributors-row">
-                 <div class="contributor-chip">
-                    <div class="avatar" style="background: #6D28D9;">RT</div>
-                    <div class="meta">
-                      <span class="name">Ruijie Tao</span>
-                      <span class="role">Lead Dev</span>
-                    </div>
-                 </div>
-                 <div class="contributor-chip">
-                    <div class="avatar" style="background: #BE185D;">XX</div>
-                    <div class="meta">
-                      <span class="name">xxx</span>
-                      <span class="role">Frontend</span>
-            </div>
-            </div>
-                 <div class="contributor-chip">
-                    <div class="avatar" style="background: #0891B2;">XX</div>
-                    <div class="meta">
-                      <span class="name">xxx</span>
-                      <span class="role">Backend</span>
+            <div class="tag-list">
+              <span class="tag">RAG</span><span class="tag">Context compression</span><span class="tag">kNN</span>
+              <span class="tag">React</span><span class="tag">MinerU OCR</span><span class="tag">Multithreading</span>
             </div>
           </div>
-        </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div class="exp-when">2024.06 — 2024.09</div>
+          <div class="exp-main">
+            <h3 class="exp-role">Machine Learning Engineer <span class="exp-co">· Bangweike Tech Co.</span></h3>
+            <p class="exp-desc">
+              On the RAG team, improved retrieval with hybrid dense + BM25 search, semantic
+              segmentation and two-stage retrieval with re-ranking — boosting Q&amp;A accuracy
+              +10% (multi-doc) and +16.5% (single-doc). Built batch pipelines to clean and
+              augment NER data for a downstream knowledge graph, lifting accuracy 20%+ across 26
+              recognition subdomains. Also processed a 200M-record audio corpus for LLM
+              fine-tuning, designing detection, deduplication, ingestion and real-time
+              monitoring with multithreading, DB connection pooling and Redis-queue buffering.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Hybrid retrieval</span><span class="tag">Re-ranking</span><span class="tag">NER</span>
+              <span class="tag">Knowledge Graph</span><span class="tag">Redis</span><span class="tag">Multithreading</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div class="exp-when">2023.12 — 2024.01</div>
+          <div class="exp-main">
+            <h3 class="exp-role">Backend Engineer <span class="exp-co">· New Tranx Tech Co.</span></h3>
+            <p class="exp-desc">
+              On the Auto-Training-Module team, built two sub-modules — System Parameter
+              Management and Resource Monitoring. Used Spring-Boot with distributed locking for
+              thread-safe updates, Redis to store system parameters, and MinIO to hold the
+              large corpus data used for training LLMs.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Spring-Boot</span><span class="tag">Distributed locking</span>
+              <span class="tag">Redis</span><span class="tag">MinIO</span>
+            </div>
+          </div>
+        </article>
+
       </div>
-
-        </div>
-
-        <!-- Right Side: Diagram -->
-        <div class="project-visual-side">
-          <div class="diagram-glass-container">
-            <svg width="100%" height="100%" viewBox="0 0 900 650" xmlns="http://www.w3.org/2000/svg" class="animated-graph">
-            <defs>
-                <linearGradient id="gradBox" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:rgba(40,40,50,0.85)" />
-                  <stop offset="100%" style="stop-color:rgba(30,30,40,0.75)" />
-              </linearGradient>
-                <linearGradient id="gradStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" style="stop-color:#6D28D9" />
-                  <stop offset="100%" style="stop-color:#0891B2" />
-              </linearGradient>
-                <filter id="glowFancy" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-                  <feComposite in="coloredBlur" in2="SourceGraphic" operator="over"/>
-              </filter>
-                
-                <!-- Animations -->
-                <style>
-                  .flow-line { 
-                    stroke-dasharray: 10; 
-                    animation: flow 2s linear infinite; 
-                    opacity: 0.6;
-                  }
-                  .box-hover { transition: all 0.3s ease; cursor: pointer; }
-                  .box-hover:hover rect { stroke: white; stroke-width: 2; stroke-opacity: 0.8; }
-                  .box-hover:hover text { fill: white; }
-                  
-                  @keyframes flow {
-                    to { stroke-dashoffset: -20; }
-                  }
-                  
-                  .pulse-circle { animation: pulse 3s infinite; }
-                  @keyframes pulse {
-                    0% { opacity: 0.3; r: 5; }
-                    50% { opacity: 0.8; r: 7; }
-                    100% { opacity: 0.3; r: 5; }
-                  }
-                </style>
-            </defs>
-
-              <!-- CONNECTORS -->
-              <g stroke="url(#gradStroke)" stroke-width="2" fill="none">
-                <!-- Functionality Blocks -> Frontend -->
-                <!-- Posts (x=150+50=200), Frontend top (y=160) -->
-                <path d="M 200 140 L 200 155" class="flow-line" style="animation-delay: 0s" />
-                <!-- Comments (x=280+50=330), Frontend top (y=160) -->
-                <path d="M 330 140 L 330 155" class="flow-line" style="animation-delay: 0.2s" />
-                <!-- Likes (x=410+50=460), Frontend top (y=160) -->
-                <path d="M 460 140 L 460 155" class="flow-line" style="animation-delay: 0.4s" />
-                <!-- Info Flow (x=540+50=590), Frontend top (y=160) -->
-                <path d="M 590 140 L 590 155" class="flow-line" style="animation-delay: 0.6s" />
-                
-                <!-- Frontend -> Backend -->
-                <!-- Frontend bottom (y=240), Backend top (y=300) -->
-                <path d="M 400 235 L 400 295" class="flow-line" />
-                
-                <!-- Backend -> Recommendation Algorithm -->
-                <!-- Backend right (x=520), Recommendation left (x=620), both at y=350 (middle of Backend) -->
-                <path d="M 520 350 L 615 350" class="flow-line" style="animation-delay: 0.5s" />
-                
-                <!-- Backend -> DB -->
-                <!-- Backend bottom (y=400), DB top (y=500) -->
-                <path d="M 400 395 L 400 440 L 250 440 L 250 495" class="flow-line" style="animation-delay: 0.5s" />
-                
-                <!-- Backend -> AI -->
-                <!-- Backend bottom (y=400), AI top (y=500) -->
-                <path d="M 400 395 L 400 440 L 550 440 L 550 495" class="flow-line" style="animation-delay: 0.5s" />
-              </g>
-
-              <!-- NODES -->
-              
-              <!-- Functionality Blocks Above Frontend -->
-              
-              <!-- Posts -->
-              <g class="box-hover" transform="translate(150, 10)">
-                <rect x="0" y="0" width="100" height="130" rx="10" fill="url(#gradBox)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="50" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12" letter-spacing="0.5">POSTS</text>
-                <text x="50" y="50" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Create</text>
-                <text x="50" y="70" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">View</text>
-                <text x="50" y="90" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Edit</text>
-                <text x="50" y="110" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Delete</text>
-                <circle cx="80" cy="20" r="3" fill="#BE185D" class="pulse-circle" />
-              </g>
-
-              <!-- Comments -->
-              <g class="box-hover" transform="translate(280, 10)">
-                <rect x="0" y="0" width="100" height="130" rx="10" fill="url(#gradBox)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="50" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12" letter-spacing="0.5">COMMENTS</text>
-                <text x="50" y="50" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Add</text>
-                <text x="50" y="70" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Reply</text>
-                <text x="50" y="90" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Thread</text>
-                <text x="50" y="110" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Moderate</text>
-                <circle cx="80" cy="20" r="3" fill="#0891B2" class="pulse-circle" />
-              </g>
-
-              <!-- Likes -->
-              <g class="box-hover" transform="translate(410, 10)">
-                <rect x="0" y="0" width="100" height="130" rx="10" fill="url(#gradBox)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="50" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12" letter-spacing="0.5">LIKES</text>
-                <text x="50" y="50" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Like</text>
-                <text x="50" y="70" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Unlike</text>
-                <text x="50" y="90" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Count</text>
-                <text x="50" y="110" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Real-time</text>
-                <circle cx="80" cy="20" r="3" fill="#D97706" class="pulse-circle" />
-              </g>
-
-              <!-- Information Flow -->
-              <g class="box-hover" transform="translate(540, 10)">
-                <rect x="0" y="0" width="100" height="130" rx="10" fill="url(#gradBox)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="50" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11" letter-spacing="0.5">INFO FLOW</text>
-                <text x="50" y="50" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Feed</text>
-                <text x="50" y="70" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Update</text>
-                <text x="50" y="90" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Notify</text>
-                <text x="50" y="110" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Sync</text>
-                <circle cx="80" cy="20" r="3" fill="#059669" class="pulse-circle" />
-              </g>
-              
-              <!-- 1. Frontend (Next.js) -->
-              <g class="box-hover" transform="translate(280, 160)">
-                <rect x="0" y="0" width="240" height="80" rx="12" fill="url(#gradBox)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="120" y="35" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14" letter-spacing="1">FRONTEND</text>
-                <text x="120" y="55" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11">Next.js • Tailwind • TS</text>
-                <!-- Decor -->
-                <circle cx="220" cy="40" r="4" fill="#BE185D" class="pulse-circle" />
-              </g>
-
-              <!-- 2. Backend (Flask) -->
-              <g class="box-hover" transform="translate(280, 300)">
-                 <!-- Label Tag -->
-                <rect x="0" y="0" width="240" height="100" rx="12" fill="url(#gradBox)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="120" y="45" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14" letter-spacing="1">BACKEND API</text>
-                <text x="120" y="65" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11">Python • Flask • REST</text>
-                <circle cx="20" cy="50" r="4" fill="#6D28D9" class="pulse-circle" />
-              </g>
-
-              <!-- 2b. Recommendation Algorithm (Right of Backend) -->
-              <g class="box-hover" transform="translate(620, 300)">
-                <rect x="0" y="0" width="180" height="100" rx="12" fill="url(#gradBox)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="90" y="35" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="0.5">RECOMMENDATION</text>
-                <text x="90" y="50" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="0.5">ALGORITHM</text>
-                <text x="90" y="70" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">Content-Based</text>
-                <text x="90" y="85" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">ML Filtering</text>
-                <circle cx="160" cy="25" r="4" fill="#7C3AED" class="pulse-circle" />
-              </g>
-
-              <!-- 3. Database (MySQL) -->
-              <g class="box-hover" transform="translate(150, 500)">
-                <rect x="0" y="0" width="200" height="80" rx="12" fill="url(#gradBox)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="100" y="35" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="1">DATABASE</text>
-                <text x="100" y="55" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11">MySQL</text>
-                <circle cx="180" cy="40" r="4" fill="#0891B2" class="pulse-circle" />
-              </g>
-
-              <!-- 4. AI Engine (OpenAI) -->
-              <g class="box-hover" transform="translate(450, 500)">
-                <rect x="0" y="0" width="200" height="80" rx="12" fill="url(#gradBox)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="100" y="35" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="1">AI ENGINE</text>
-                <text x="100" y="55" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11">OpenAI GPT-4</text>
-                <circle cx="20" cy="40" r="4" fill="#D97706" class="pulse-circle" />
-              </g>
-
-              <!-- User Flow Labels (Optional subtle indicators) -->
-              <text x="415" y="255" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">JSON / HTTP</text>
-              <text x="560" y="285" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">Algorithm</text>
-              <text x="300" y="480" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">SQL Query</text>
-              <text x="480" y="480" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">API Call</text>
-
-          </svg>
-        </div>
-      </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- FIFTH PAGE SECTION - ChatGPTTasks Project -->
-  <section class="page-section" id="chatgpt-tasks">
-    <div class="project-page-container">
-      
-      <!-- Project Header -->
-      <div class="project-header-full">
-        <h2>ChatGPTTasks</h2>
-        <h3>Automated OpenAI Assistant Batch Processing System</h3>
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">03 — Selected work</span>
+        <h2 class="section-title">Projects</h2>
+        <p class="section-sub">Research systems and products I've designed, built and measured. Each has a longer write-up.</p>
       </div>
 
-      <div class="project-content-split">
-        <!-- Left Side: Info & Tech -->
-        <div class="project-info-side">
-          
-          <div class="glass-card project-intro">
-            <p>
-              <strong>ChatGPTTasks</strong> is a Python automation framework designed to streamline batch processing 
-              workflows using OpenAI's Assistant API. The system automates the entire lifecycle of AI-assisted task 
-              evaluation, from assistant creation to result compilation.
+      <div class="project-list">
+
+        <!-- CTF Red-Team Trace Analysis -->
+        <article class="project-row reveal">
+          <div class="project-num">01</div>
+          <div class="project-main">
+            <span class="project-flag">Featured · JHU Research · Paper</span>
+            <h3 class="project-title">Trace-Driven Analysis of LLM Red-Teaming Agents</h3>
+            <p class="project-tagline">Where the budget actually goes when autonomous agents hunt for vulnerabilities.</p>
+            <p class="project-desc">
+              A trace-driven study of LLM-based red-teaming pipelines run under hard wall-clock
+              budgets. I built an OpenTelemetry trace-collection layer across the harness, agent
+              and memory service, then characterized 549 tasks on a matched 183-challenge
+              benchmark. The headline findings: a global memory service lifts the valid-finding
+              rate from 56.3% to 67.8% by cutting redundant exploit probing (−37%), the
+              orchestrator's idle cap was silently killing good runs, and a two-line "stop after
+              K=4 idle turns" policy reclaims 32.9 hours of compute with zero premature cuts.
             </p>
-            <p>
-              Built for educational content assessment, the tool processes Excel-based test sets, creates AI assistants 
-              with custom instructions, manages conversation threads, and generates comprehensive evaluation reports 
-              with automated file handling and cleanup.
+            <div class="project-tags tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">OpenTelemetry</span>
+              <span class="tag">AWS CloudWatch · S3 · Athena</span>
+              <span class="tag">LLM agents</span>
+              <span class="tag">Trace analysis</span>
+            </div>
+            <div class="project-actions">
+              <a href="blog/ctf-redteam.html" class="link-arrow">Read the write-up →</a>
+              <a href="assets/papers/ctf-redteam-trace-analysis.pdf" target="_blank" rel="noreferrer" class="btn btn-primary btn-sm">Read the paper (PDF)</a>
+            </div>
+          </div>
+          <div class="project-side">
+            <div class="stat-inline">
+              <div class="stat"><div class="stat-num">56→68%</div><div class="stat-label">Valid-rate w/ memory</div></div>
+              <div class="stat"><div class="stat-num">32.9 h</div><div class="stat-label">Compute reclaimed</div></div>
+              <div class="stat"><div class="stat-num">549</div><div class="stat-label">Tasks analyzed</div></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Idea2Prior -->
+        <article class="project-row reveal">
+          <div class="project-num">02</div>
+          <div class="project-main">
+            <span class="project-flag">Featured · JHU Research</span>
+            <h3 class="project-title">Idea2Prior</h3>
+            <p class="project-tagline">Find and rank prior research from a single idea.</p>
+            <p class="project-desc">
+              A local research workspace that turns a free-form idea into a ranked Top-5 of
+              prior work. It combines model seeds, scholarly retrieval (Semantic Scholar,
+              arXiv, Crossref) and full-text evidence, then applies staged identity
+              verification and a two-stage tournament Expert ranker. Built on the PaperArena
+              benchmark, extended with idea-driven retrieval, implementation analysis and
+              evolution mapping, exposed through a local web UI, CLI and notebook.
             </p>
-            
-            <div class="project-links-row">
-              <a href="https://github.com/JackTao888" target="_blank" rel="noreferrer" class="project-btn">
-                <span>View on GitHub</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-              </a>
+            <div class="project-tags tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">LLM pipelines</span>
+              <span class="tag">LiteLLM</span>
+              <span class="tag">Gemini · OpenAI</span>
+              <span class="tag">Retrieval</span>
+              <span class="tag">Gradio</span>
+            </div>
+            <div class="project-actions">
+              <a href="blog/idea2prior.html" class="link-arrow">Read the write-up →</a>
+              <a href="https://github.com/JackTao888" target="_blank" rel="noreferrer" class="link-arrow">GitHub →</a>
             </div>
           </div>
-
-          <div class="tech-stack-compact">
-            <div class="tech-pill">
-              <span class="tech-cat">Core</span>
-              <span class="tech-val">Python 3.11</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-cat">API</span>
-              <span class="tech-val">OpenAI Assistants</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-cat">Data</span>
-              <span class="tech-val">Pandas • Excel</span>
-            </div>
-            <div class="tech-pill">
-              <span class="tech-cat">Build</span>
-              <span class="tech-val">PyInstaller</span>
+          <div class="project-side">
+            <div class="stat-inline">
+              <div class="stat"><div class="stat-num">53.3%</div><div class="stat-label">Aggregate Hit@5</div></div>
+              <div class="stat"><div class="stat-num">+10 pts</div><div class="stat-label">vs. ChatGPT DR</div></div>
+              <div class="stat"><div class="stat-num">~$0.09</div><div class="stat-label">Mean cost / task</div></div>
             </div>
           </div>
+        </article>
 
-        </div>
-
-        <!-- Right Side: Diagram -->
-        <div class="project-visual-side">
-          <div class="diagram-glass-container">
-            <svg width="100%" height="100%" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg" class="animated-graph">
-              <defs>
-                <linearGradient id="gradBox2" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:rgba(40,40,50,0.85)" />
-                  <stop offset="100%" style="stop-color:rgba(30,30,40,0.75)" />
-                </linearGradient>
-                <linearGradient id="gradStroke2" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" style="stop-color:#6D28D9" />
-                  <stop offset="100%" style="stop-color:#0891B2" />
-                </linearGradient>
-                <filter id="glowFancy2" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-                  <feComposite in="coloredBlur" in2="SourceGraphic" operator="over"/>
-                </filter>
-                
-                <!-- Animations -->
-                <style>
-                  .flow-line2 { 
-                    stroke-dasharray: 10; 
-                    animation: flow 2s linear infinite; 
-                    opacity: 0.6;
-                  }
-                  .box-hover2 { transition: all 0.3s ease; cursor: pointer; }
-                  .box-hover2:hover rect { stroke: white; stroke-width: 2; stroke-opacity: 0.8; }
-                  .box-hover2:hover text { fill: white; }
-                  
-                  @keyframes flow {
-                    to { stroke-dashoffset: -20; }
-                  }
-                  
-                  .pulse-circle2 { animation: pulse 3s infinite; }
-                  @keyframes pulse {
-                    0% { opacity: 0.3; r: 5; }
-                    50% { opacity: 0.8; r: 7; }
-                    100% { opacity: 0.3; r: 5; }
-                  }
-                </style>
-              </defs>
-
-              <!-- CONNECTORS -->
-              <g stroke="url(#gradStroke2)" stroke-width="2" fill="none">
-                <!-- Config -> Main Script (horizontal) -->
-                <path d="M 200 140 L 600 140" class="flow-line2" />
-                
-                <!-- Main Script -> Mode Selector (vertical down, then left) -->
-                <path d="M 600 90 L 600 150 L 450 150 L 450 200" class="flow-line2" />
-                
-                <!-- Mode Selector -> Text Mode (Left, horizontal) -->
-                <path d="M 400 225 L 200 225" class="flow-line2" style="animation-delay: 0.3s" />
-                
-                <!-- Mode Selector -> Function Mode (Right, horizontal) -->
-                <path d="M 500 225 L 700 225" class="flow-line2" style="animation-delay: 0.3s" />
-                
-                <!-- Mode Selector -> Assistant Methods (vertical down, aligned) -->
-                <path d="M 450 250 L 500 280" class="flow-line2" />
-                
-                <!-- Assistant Methods -> Thread Operations (vertical down) -->
-                <path d="M 500 330 L 500 360" class="flow-line2" />
-                
-                <!-- Thread Operations -> Run & Process (vertical down) -->
-                <path d="M 500 410 L 500 440" class="flow-line2" />
-                
-                <!-- Run & Process -> Output (vertical down) -->
-                <path d="M 500 490 L 500 520" class="flow-line2" />
-              </g>
-
-              <!-- NODES -->
-              
-              <!-- 1. Config & Input Files (Top Left) -->
-              <g class="box-hover2" transform="translate(150, 10)">
-                <rect x="0" y="0" width="100" height="130" rx="10" fill="url(#gradBox2)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="50" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11" letter-spacing="0.5">CONFIG</text>
-                <text x="50" y="50" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">config.py</text>
-                <text x="50" y="70" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Excel Files</text>
-                <text x="50" y="90" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Prompts</text>
-                <text x="50" y="110" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">API Key</text>
-                <circle cx="80" cy="20" r="3" fill="#BE185D" class="pulse-circle2" />
-              </g>
-
-              <!-- 2. Main Python Script (Top Center-Right) -->
-              <g class="box-hover2" transform="translate(500, 10)">
-                <rect x="0" y="0" width="200" height="80" rx="12" fill="url(#gradBox2)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="100" y="35" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14" letter-spacing="1">MAIN SCRIPT</text>
-                <text x="100" y="55" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="11">chatgpt_tasks.py</text>
-                <circle cx="180" cy="40" r="4" fill="#BE185D" class="pulse-circle2" />
-              </g>
-
-              <!-- 3a. Text Mode (Left, below Config) -->
-              <g class="box-hover2" transform="translate(150, 200)">
-                <rect x="0" y="0" width="100" height="50" rx="10" fill="url(#gradBox2)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="50" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11">TEXT</text>
-                <text x="50" y="45" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Mode</text>
-              </g>
-
-              <!-- 3. Mode Selector (Center, aligned with vertical flow) -->
-              <g class="box-hover2" transform="translate(400, 200)">
-                <rect x="0" y="0" width="100" height="50" rx="12" fill="url(#gradBox2)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="50" y="20" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11" letter-spacing="0.5">MODE</text>
-                <text x="50" y="35" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11" letter-spacing="0.5">SELECTOR</text>
-                <text x="50" y="48" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="8">'function' | 'text'</text>
-                <circle cx="80" cy="15" r="3" fill="#7C3AED" class="pulse-circle2" />
-              </g>
-
-              <!-- 3b. Function Mode (Right) -->
-              <g class="box-hover2" transform="translate(650, 200)">
-                <rect x="0" y="0" width="100" height="50" rx="10" fill="url(#gradBox2)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="50" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11">FUNCTION</text>
-                <text x="50" y="45" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Mode</text>
-              </g>
-
-              <!-- 4. Assistant Methods (Center, below Mode Selector) -->
-              <g class="box-hover2" transform="translate(400, 280)">
-                <rect x="0" y="0" width="200" height="100" rx="12" fill="url(#gradBox2)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="100" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="0.5">ASSISTANT</text>
-                <text x="100" y="45" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="0.5">METHODS</text>
-                <text x="100" y="65" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">create_assistant()</text>
-                <text x="100" y="80" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">upload_files()</text>
-                <text x="100" y="95" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">delete_assistant()</text>
-                <circle cx="20" cy="50" r="4" fill="#6D28D9" class="pulse-circle2" />
-              </g>
-
-              <!-- 5. Thread Operations (Center, below Assistant Methods) -->
-              <g class="box-hover2" transform="translate(400, 360)">
-                <rect x="0" y="0" width="200" height="100" rx="12" fill="url(#gradBox2)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="100" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="0.5">THREAD</text>
-                <text x="100" y="45" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="0.5">OPERATIONS</text>
-                <text x="100" y="65" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">create_thread()</text>
-                <text x="100" y="80" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">create_message()</text>
-                <text x="100" y="95" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">delete_thread()</text>
-                <circle cx="180" cy="50" r="4" fill="#0891B2" class="pulse-circle2" />
-              </g>
-
-              <!-- 6. Run & Process (Center, below Thread Operations) -->
-              <g class="box-hover2" transform="translate(400, 440)">
-                <rect x="0" y="0" width="200" height="100" rx="12" fill="url(#gradBox2)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="100" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="0.5">RUN &amp; PROCESS</text>
-                <text x="100" y="50" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">run_thread()</text>
-                <text x="100" y="65" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">calltools()</text>
-                <text x="100" y="80" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">Tool Outputs</text>
-                <text x="100" y="95" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">Wait Completion</text>
-                <circle cx="20" cy="50" r="4" fill="#059669" class="pulse-circle2" />
-              </g>
-
-              <!-- 7. Output & Results (Center, below Run & Process) -->
-              <g class="box-hover2" transform="translate(400, 520)">
-                <rect x="0" y="0" width="200" height="80" rx="12" fill="url(#gradBox2)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-                <text x="100" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="0.5">OUTPUT</text>
-                <text x="100" y="45" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13" letter-spacing="0.5">RESULTS</text>
-                <text x="100" y="60" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">save_all_messages()</text>
-                <text x="100" y="75" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">save_excel()</text>
-                <circle cx="180" cy="40" r="4" fill="#D97706" class="pulse-circle2" />
-              </g>
-
-              <!-- Flow Labels -->
-              <text x="350" y="145" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">Load Config</text>
-              <text x="500" y="180" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">Select Mode</text>
-              <text x="300" y="225" fill="rgba(255,255,255,0.4)" font-size="9" font-style="italic">Text</text>
-              <text x="600" y="225" fill="rgba(255,255,255,0.4)" font-size="9" font-style="italic">Function</text>
-              <text x="475" y="280" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">API Methods</text>
-              <text x="500" y="360" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">Thread Ops</text>
-              <text x="500" y="440" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">Execute</text>
-              <text x="500" y="520" fill="rgba(255,255,255,0.4)" font-size="10" font-style="italic">Save</text>
-
-            </svg>
+        <!-- Web-App Agent -->
+        <article class="project-row reveal">
+          <div class="project-num">03</div>
+          <div class="project-main">
+            <span class="project-flag">In progress</span>
+            <h3 class="project-title">WAA — Web-App Agent</h3>
+            <p class="project-tagline">An autonomous coding agent that builds web apps from natural language.</p>
+            <p class="project-desc">
+              An LLM-powered agent with a full agentic loop: it loads tools, builds prompts,
+              queries the model, executes tool calls and iterates until tests pass. The core
+              gives it sandboxed file-system operations (read / write / edit / tree), TODO
+              planning, a dev-server lifecycle, Supertest API testing and Playwright browser
+              automation — enough to scaffold, run and verify real applications end to end.
+            </p>
+            <p class="project-roadmap">
+              <strong>Roadmap I'm building toward:</strong> multi-step planning with
+              self-reflection and error recovery, a richer tool registry (git, package
+              management, DB migrations), persistent long-horizon memory, parallel sub-agents,
+              a cost/latency budget scheduler, and a review-and-approve UI — turning the
+              course prototype into a genuinely usable, industry-grade coding agent.
+            </p>
+            <div class="project-tags tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Agentic loop</span>
+              <span class="tag">Tool-calling</span>
+              <span class="tag">Playwright</span>
+              <span class="tag">Supertest</span>
+              <span class="tag">Gemini</span>
+            </div>
+            <div class="project-actions">
+              <a href="blog/web-app-agent.html" class="link-arrow">Read the write-up →</a>
+            </div>
           </div>
-        </div>
+          <div class="project-side"></div>
+        </article>
+
+        <!-- Heart Echo -->
+        <article class="project-row reveal">
+          <div class="project-num">04</div>
+          <div class="project-main">
+            <h3 class="project-title">Heart Echo</h3>
+            <p class="project-tagline">An AI-powered anonymous mental-health companion.</p>
+            <p class="project-desc">
+              A hackathon full-stack platform (Hack4Humanity) for safe, anonymous emotional
+              support. Users express feelings, engage through comments and a real-time
+              community feed, and talk to a non-judgmental AI companion. Frontend in React /
+              Next.js / Tailwind / TypeScript; backend in Python / Flask / MySQL over a REST
+              API; the AI responses were tuned through iterative prompt engineering on ChatGPT.
+            </p>
+            <div class="project-tags tag-list">
+              <span class="tag">Next.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Flask</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">OpenAI</span>
+            </div>
+            <div class="project-actions">
+              <a href="blog/heart-echo.html" class="link-arrow">Read the write-up →</a>
+              <a href="https://github.com/JackTao888/H4H2025-HeartEcho" target="_blank" rel="noreferrer" class="link-arrow">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-side"></div>
+        </article>
+
+        <!-- ChatGPTTasks -->
+        <article class="project-row reveal">
+          <div class="project-num">05</div>
+          <div class="project-main">
+            <h3 class="project-title">ChatGPTTasks</h3>
+            <p class="project-tagline">Automated OpenAI Assistant batch processing.</p>
+            <p class="project-desc">
+              A Python framework that automates the full lifecycle of AI-assisted evaluation:
+              assistant creation, thread management, parallelized runs and report compilation
+              from Excel test sets — with automated file handling, cleanup and a packaged
+              executable for non-technical users.
+            </p>
+            <div class="project-tags tag-list">
+              <span class="tag">Python 3.11</span>
+              <span class="tag">Assistants API</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">PyInstaller</span>
+            </div>
+            <div class="project-actions">
+              <a href="blog/chatgpt-tasks.html" class="link-arrow">Read the write-up →</a>
+            </div>
+          </div>
+          <div class="project-side"></div>
+        </article>
+
+        <!-- NMT Optimizer -->
+        <article class="project-row reveal">
+          <div class="project-num">06</div>
+          <div class="project-main">
+            <h3 class="project-title">NMT Throughput Optimizer</h3>
+            <p class="project-tagline">A hybrid translation acceleration plugin.</p>
+            <p class="project-desc">
+              A plugin that aggregates many short translations into a single socket request to
+              boost neural-machine-translation throughput. Integrated with Flask &amp; Nginx,
+              using Linux multithreading with mutexes and condition variables for inter-thread
+              synchronization, and validated through end-to-end integration testing.
+            </p>
+            <div class="project-tags tag-list">
+              <span class="tag">Flask</span>
+              <span class="tag">Nginx</span>
+              <span class="tag">Sockets</span>
+              <span class="tag">Multithreading</span>
+            </div>
+            <div class="project-actions">
+              <a href="blog/nmt-optimizer.html" class="link-arrow">Read the write-up →</a>
+            </div>
+          </div>
+          <div class="project-side"></div>
+        </article>
+
       </div>
-
     </div>
   </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section class="section" id="publications">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">04 — Research</span>
+        <h2 class="section-title">Publications &amp; preprints</h2>
+      </div>
+
+      <div class="pub-list">
+
+        <article class="pub-item reveal">
+          <div>
+            <div class="pub-year">2026</div>
+            <div class="pub-venue">arXiv · cs.AI</div>
+          </div>
+          <div>
+            <h3 class="pub-title">
+              <a href="https://arxiv.org/abs/2610.21167" target="_blank" rel="noreferrer">GRADS: Graph-Regulated Agentic Data Synthesis with Controllable Difficulty</a>
+            </h3>
+            <p class="pub-authors">
+              Gaocheng Yang, <span class="me">Ruijie Tao</span>, Kai Ye, Senhua Zhang, Zhengqin Zhu, Ziyang Li
+            </p>
+            <p class="pub-abstract">
+              A graph-guided agentic data-synthesis framework with explicit difficulty
+              control for deep-research agents. GRADS runs a closed loop of seed selection,
+              evidence expansion, QA construction and verification while maintaining a graph
+              of the inference dependencies needed for each answer — producing verified tasks
+              with empirically separated difficulty. Under matched budgets, post-training
+              raises solution-termination above 95% while cutting tool calls and turns by up
+              to 75%; the resulting 4B model matches Sonnet&nbsp;4 on software engineering and
+              surpasses it on scientific and security domains.
+            </p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2610.21167" target="_blank" rel="noreferrer" class="link-arrow">arXiv →</a>
+              <a href="https://arxiv.org/pdf/2610.21167" target="_blank" rel="noreferrer" class="link-arrow">PDF →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pub-item reveal">
+          <div>
+            <div class="pub-year">2026</div>
+            <div class="pub-venue">arXiv · cs.CL</div>
+          </div>
+          <div>
+            <h3 class="pub-title">
+              <a href="https://arxiv.org/abs/2607.20410" target="_blank" rel="noreferrer">LKValues: Aligning Large Language Models with Sri Lankan Societal Values</a>
+            </h3>
+            <p class="pub-authors">
+              Nethmi Muthugala, Supryadi, Surangika Ranathunga, Nisansa de Silva,
+              <span class="me">Ruijie Tao</span>, Ovindu Gunatunga, Pengyun Zhu, Shaowei Zhang, Jingting Zheng, Deyi Xiong
+            </p>
+            <p class="pub-abstract">
+              The first survey-grounded resource suite for Sri Lankan value alignment. From a
+              trilingual survey of 205 respondents, the work derives 40 majority-endorsed
+              societal values and builds LKvaluesIT (a 150k-instance Sinhala–English
+              instruction corpus) and LKvaluesBench (1,000 evaluation instances). Fine-tuning
+              open-weight models on LKValues reduces invalid outputs and cross-lingual
+              disparities, offering a replicable pipeline for low-resource, country-specific
+              pluralist value alignment.
+            </p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2607.20410" target="_blank" rel="noreferrer" class="link-arrow">arXiv →</a>
+              <a href="https://arxiv.org/pdf/2607.20410" target="_blank" rel="noreferrer" class="link-arrow">PDF →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">05 — Toolbox</span>
+        <h2 class="section-title">Skills</h2>
+      </div>
+
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <div class="tag-list">
+            <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C++</span>
+            <span class="tag">JavaScript</span><span class="tag">Shell</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>AI / ML</h4>
+          <div class="tag-list">
+            <span class="tag">PyTorch</span><span class="tag">Transformer</span><span class="tag">LLM-SFT</span>
+            <span class="tag">LangChain</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Backend</h4>
+          <div class="tag-list">
+            <span class="tag">Flask</span><span class="tag">Spring-Boot</span><span class="tag">Nginx</span>
+            <span class="tag">Socket</span><span class="tag">RabbitMQ</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Data &amp; Infra</h4>
+          <div class="tag-list">
+            <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span>
+            <span class="tag">Minio</span><span class="tag">Docker</span><span class="tag">AWS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <footer class="section contact" id="contact">
+    <div class="wrap">
+      <div class="contact-inner reveal">
+        <span class="section-kicker">06 — Say hello</span>
+        <h2 class="contact-title">Let's build something.</h2>
+        <p class="contact-sub">Open to internships, full-time roles and research collaborations.</p>
+        <div class="contact-links">
+          <a href="mailto:taoruijie666@gmail.com" class="btn btn-primary">Email me</a>
+          <a href="https://github.com/JackTao888" target="_blank" rel="noreferrer" class="btn btn-ghost">GitHub</a>
+          <a href="https://linkedin.com/in/ruijie-tao" target="_blank" rel="noreferrer" class="btn btn-ghost">LinkedIn</a>
+        </div>
+        <div class="footer-note">© <span id="year"></span> Ruijie Tao · Built from scratch.</div>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    // ============================
-    // COLORFUL BLUR BACKGROUND EFFECT - DISABLED
-    // ============================
-    /*
-      Background is now just black - floating circles animation disabled
-    */
-
-    // Matrix canvas animation code commented out - background is now just black
-    // const matrixCanvas = document.getElementById("matrixCanvas");
-    // const matrixCtx = matrixCanvas.getContext("2d");
-    // ... (animation code disabled for simple black background)
-
-    // ============================
-    // Canvas ripple / wave effect
-    // ============================
-
-    const canvas_h = document.getElementById('hero-canvas');
-    const ctx_h = canvas_h.getContext('2d');
-
-    let width_h = window.innerWidth;
-    let height_h = window.innerHeight;
-    let dpr = window.devicePixelRatio || 1;
-
-
-    let ripples = [];
-    const maxBaseRadius = 220;
-    const rippleLifetime = 900; // ms
-    const backgroundColor = '#050608';
-
-    function resizeCanvas() {
-        width_h = window.innerWidth;
-        height_h = window.innerHeight;
-        dpr = window.devicePixelRatio || 1;
-
-        canvas_h.width = width_h * dpr;
-        canvas_h.height = height_h * dpr;
-        canvas_h.style.width = width_h + 'px';
-        canvas_h.style.height = height_h + 'px';
-        ctx_h.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    // Create a ripple on pointer move
-    let lastRippleTime = 0;
-    const rippleInterval = 70; // ms between new ripples
-
-    window.addEventListener('pointermove', (e) => {
-      const now = performance.now();
-      if (now - lastRippleTime < rippleInterval) return;
-      lastRippleTime = now;
-
-      const rect = canvas_h.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const maxRadius = maxBaseRadius * (0.6 + Math.random() * 0.6);
-
-      ripples.push({
-        x,
-        y,
-        startTime: now,
-        maxRadius,
+    // Reveal on scroll (cheap IntersectionObserver)
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-      // limit number of ripples
-      if (ripples.length > 80) {
-        ripples.splice(0, ripples.length - 80);
-      }
-    });
+    // Nav background on scroll
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
 
-    function draw(time) {
-      // Clear canvas with transparent background to show matrix behind
-      ctx_h.clearRect(0, 0, width_h, height_h);
-
-      // Draw ripples
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const r = ripples[i];
-        const elapsed = time - r.startTime;
-        if (elapsed > rippleLifetime) {
-          ripples.splice(i, 1);
-          continue;
-        }
-
-        const t = elapsed / rippleLifetime; // 0 → 1
-        const radius = r.maxRadius * easeOutQuad(t);
-        const alpha = (1 - t) * 0.7;
-
-        const gradient = ctx_h.createRadialGradient(
-          r.x,
-          r.y,
-          radius * 0.2,
-          r.x,
-          r.y,
-          radius
-        );
-        gradient.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.35})`);
-        gradient.addColorStop(0.5, `rgba(120, 200, 255, ${alpha * 0.15})`);
-        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-        ctx_h.fillStyle = gradient;
-        ctx_h.beginPath();
-        ctx_h.arc(r.x, r.y, radius, 0, Math.PI * 2);
-        ctx_h.fill();
-      }
-
-      requestAnimationFrame(draw);
-    }
-
-    function easeOutQuad(t) {
-      return 1 - (1 - t) * (1 - t);
-    }
-
-    requestAnimationFrame(draw);
-
-    // ============================
-    // Subtle parallax on hero text
-    // ============================
-
-    const parallaxEls = document.querySelectorAll('.hero-parallax');
-
-    window.addEventListener('pointermove', (e) => {
-      // Don't apply parallax if first page is fading out
-      const firstPage = document.querySelector('.page');
-      if (firstPage && firstPage.classList.contains('fade-out')) {
-        return;
-      }
-
-      const cx = window.innerWidth / 2;
-      const cy = window.innerHeight / 2;
-      const dx = (e.clientX - cx) / cx;  // -1 → 1
-      const dy = (e.clientY - cy) / cy;
-
-      const strength = 8; // px
-
-      parallaxEls.forEach((el, idx) => {
-        const factor = 1 + idx * 0.2; // slightly different per element
-        const tx = -dx * strength * factor;
-        const ty = -dy * strength * factor;
-        el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-      });
-    });
-
-    // ============================
-    // Smooth page transition animations
-    // ============================
-    /*
-      Fade-out from center animation for page transitions
-      Works for all pages - detects scroll and triggers animations
-    */
-
-    const firstPage = document.querySelector('.page');
-    
-    // Threshold for triggering fade (percentage of viewport height scrolled)
-    const fadeThreshold = 0.3; // 30% of viewport height
-
-    function handleScrollAnimations() {
-      const scrollY = window.scrollY || window.pageYOffset;
-      const viewportHeight = window.innerHeight;
-      const threshold = viewportHeight * fadeThreshold;
-
-      // Fade out first page when scrolling past threshold
-      if (firstPage) {
-        if (scrollY > threshold) {
-          firstPage.classList.add('fade-out');
-        } else {
-          firstPage.classList.remove('fade-out');
-        }
-      }
-
-      // Fade in all scrollable sections (works for .scroll-section and .page-section)
-      const allSections = document.querySelectorAll('.scroll-section, .page-section');
-      allSections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        const sectionTop = rect.top;
-        const sectionVisible = sectionTop < viewportHeight * 0.7;
-
-        if (sectionVisible) {
-          section.classList.add('fade-in');
-        } else if (scrollY < viewportHeight) {
-          // Only remove fade-in if we're back near the top
-          section.classList.remove('fade-in');
-        }
-      });
-    }
-
-    // Initial check
-    handleScrollAnimations();
-
-    // Throttled scroll handler for performance
-    let scrollTimeout;
-    window.addEventListener('scroll', () => {
-      if (scrollTimeout) {
-        cancelAnimationFrame(scrollTimeout);
-      }
-      scrollTimeout = requestAnimationFrame(handleScrollAnimations);
-    }, { passive: true });
-
-    // ============================
-    // CV Display & EasyCV Integration
-    // ============================
-    
-    // CV Data Structure (can be replaced with EasyCV generated data)
-    const cvData = {
-      name: "Ruijie Tao",
-      title: "Machine Learning Engineer | AI Researcher | Full Stack Developer",
-      email: "taoruijie666@gmail.com",
-      phone: "",
-      summary: "Passionate about pushing the boundaries of technology and design. Focus on NLP, LLM, GenAI, and Full Stack Development.",
-      education: [
-        {
-          degree: "Master of Computer Science",
-          school: "Johns Hopkins University",
-          period: "2025-Current"
-        },
-        {
-          degree: "Bachelor of Applied Mathematics",
-          school: "UC Santa Barbara",
-          period: "2022-2025"
-        }
-      ],
-      experience: [
-        {
-          role: "Lead Developer",
-          company: "Heart Echo",
-          period: "2024",
-          description: "Developed AI-powered mental health companion using Next.js, Flask, and OpenAI API"
-        }
-      ],
-      skills: [
-        "Java",
-        "Python",
-        "C++",
-        "Flask",
-        "Nginx",
-        "Shell",
-        "AWS",
-        "Transformer",
-        "PyTorch",
-        "LLM-SFT",
-        "LangChain",
-        "Spring-Boot",
-        "JavaScript",
-        "Rabbit-MQ",
-        "Minio",
-        "MySQL",
-        "PostgreSQL",
-        "Redis",
-        "Socket",
-        "Docker"
-      ],
-      projects: [
-        {
-          name: "Web-App Agent",
-          organization: "Independent",
-          period: "2022.11–2025.08",
-          description: "Designed an agentic system with tool-calling architecture, and iterative development workflows. Built comprehensive file system operations with sandbox security, TODO management, and server lifecycle control. Designed modular tools supporting Jest/Supertest API testing and Playwright browser automation. Successfully deployed multiple full-stack applications including SQL-based task management systems with CRUD operations. Demonstrated advanced agentic programming concepts including conversation history management, multi-turn reasoning for complex tasks.",
-          tech: "Agentic Systems, Tool-Calling, Jest, Supertest, Playwright, Full-Stack"
-        },
-        {
-          name: "Auto Eval pipeline",
-          organization: "OpenEval Research Team",
-          period: "2024.03–2024.06",
-          description: "Developed an automated evaluation pipeline leveraging OpenAI's Assistants and Threads APIs to perform large-scale batch assessment of articles. Engineered the workflow to dynamically segment long-form content, invoke parallelized API calls for evaluation, and synthesize quality scores with data-driven feedback and improvement suggestions.",
-          tech: "OpenAI API, Assistants API, Threads API, Batch Processing, Data Analysis"
-        },
-        {
-          name: "NMT Optimizing Team (Hybrid)",
-          organization: "",
-          period: "2022.07–2022.11",
-          description: "Developed a custom plugin module in the translation procedure to significantly boost throughput. Implemented a queue mechanism for aggregating numerous short translations into a single socket request package for NMT translation module. Contributed to system design and integrated components using Flask & Nginx to ensure end-to-end functionality. Cooperated with others to complete the final integration testing. Applied Linux multi-threaded programming with conditional variables and mutex locks to carry out inter-thread synchronization and mutex.",
-          tech: "Flask, Nginx, Linux Multi-threading, Socket Programming, System Integration"
-        },
-        {
-          name: "Heart Echo",
-          organization: "",
-          period: "2024",
-          description: "Developed an AI-powered anonymous mental health companion platform to provide accessible emotional support. Built a full-stack application with React/Next.js frontend and Flask backend, integrating OpenAI's GPT models for empathetic conversational AI. Implemented secure anonymous user sessions, real-time chat functionality, and community features including posts, comments, and likes. Designed and deployed a recommendation algorithm for personalized content delivery. Ensured data privacy and security with HTTPS encryption and anonymous session management.",
-          tech: "Next.js, Tailwind CSS, TypeScript, Flask, Python, MySQL, OpenAI API, RESTful API"
-        }
-      ]
-    };
-
-    function renderCV() {
-      const cvDisplay = document.getElementById('cvDisplay');
-      if (!cvDisplay) return;
-
-      cvDisplay.innerHTML = `
-        <div class="cv-section">
-          <div class="cv-name">${cvData.name}</div>
-          <div class="cv-title">${cvData.title}</div>
-          <div class="cv-contact">
-            <span>📧 ${cvData.email}</span>
-            <span>🔗 <a href="https://github.com/JackTao888" target="_blank">GitHub</a></span>
-            <span>💼 <a href="https://linkedin.com/in/ruijie-tao" target="_blank">LinkedIn</a></span>
-          </div>
-        </div>
-
-        <div class="cv-section">
-          <h4 class="cv-section-title">Summary</h4>
-          <p>${cvData.summary}</p>
-        </div>
-
-        <div class="cv-section">
-          <h4 class="cv-section-title">Education</h4>
-          ${cvData.education.map(edu => `
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <strong>${edu.degree}</strong>
-                <span class="cv-period">${edu.period}</span>
-              </div>
-              <div class="cv-item-org">${edu.school}</div>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="cv-section">
-          <h4 class="cv-section-title">Experience</h4>
-          ${cvData.experience.map(exp => `
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <strong>${exp.role}</strong>
-                <span class="cv-period">${exp.period}</span>
-              </div>
-              <div class="cv-item-org">${exp.company}</div>
-              <p>${exp.description}</p>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="cv-section">
-          <h4 class="cv-section-title">Skills</h4>
-          <div class="cv-skills">
-            ${cvData.skills.map(skill => `<span class="cv-skill-tag">${skill}</span>`).join('')}
-          </div>
-        </div>
-
-        <div class="cv-section">
-          <h4 class="cv-section-title">Projects</h4>
-          ${cvData.projects.map(proj => `
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <strong>${proj.name}</strong>
-                ${proj.period ? `<span class="cv-period">${proj.period}</span>` : ''}
-              </div>
-              ${proj.organization ? `<div class="cv-item-org">${proj.organization}</div>` : ''}
-              <p>${proj.description}</p>
-              ${proj.tech ? `<div class="cv-tech">${proj.tech}</div>` : ''}
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function downloadCV() {
-      // This can be integrated with EasyCV's export functionality
-      // For now, opens a print dialog or can be extended to generate PDF
-      window.print();
-      // Alternative: Generate PDF using jsPDF or similar library
-    }
-
-    // Initialize CV when page loads and About section is visible
-    document.addEventListener('DOMContentLoaded', () => {
-      renderCV();
-      
-      // Re-render when About section becomes visible
-      const aboutSection = document.getElementById('about');
-      const cvDisplay = document.getElementById('cvDisplay');
-      if (aboutSection && cvDisplay) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting && cvDisplay.innerHTML.includes('Loading')) {
-              renderCV();
-            }
-          });
-        }, { threshold: 0.1 });
-        
-        observer.observe(aboutSection);
-      }
-    });
-
-    /* 
-     * EasyCV Integration Notes:
-     * 
-     * If you want to use EasyCV for CV editing/management:
-     * 1. Install: npm install easycv
-     * 2. Import in your script or use via CDN
-     * 3. Replace cvData with EasyCV's data structure
-     * 4. Use EasyCV's render() method to display the CV
-     * 5. Use EasyCV's export() method for PDF generation
-     * 
-     * Example EasyCV usage:
-     * const easyCV = new EasyCV({ container: '#cvDisplay' });
-     * easyCV.load(data); // Load CV data
-     * easyCV.render(); // Render CV
-     */
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
