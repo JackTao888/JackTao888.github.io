@@ -13,9 +13,10 @@
   <article class="post">
     <a href="../index.html#projects" class="post-back">← Back to projects</a>
 
-    <span class="post-flag">In progress</span>
+    <span class="post-flag">Actively developed</span>
     <h1 class="post-title">WAA — Web-App Agent</h1>
-    <p class="post-tagline">An autonomous coding agent that builds web apps from natural language.</p>
+    <p class="post-tagline">An autonomous coding agent that builds, tests and iterates on real web apps — with a
+      planner, context compaction, sub-agents, shell/search, crude memory and a five-scope privilege lattice.</p>
 
     <div class="post-meta">
       <span>Role · Design &amp; Implementation</span>
@@ -26,48 +27,166 @@
       <p>
         <strong>WAA</strong> is an LLM-powered coding agent that reads a natural-language
         requirement, writes code, runs tests and iterates until the application works. It
-        started as a course project and I'm building it toward something genuinely usable.
+        started as a course project; the version described here is substantially larger
+        and is where I iterate on ideas about how a usable local coding agent should be
+        structured.
       </p>
+
+      <div class="callout">
+        <strong>Status.</strong> WAA is a research prototype, not a product. The core loop,
+        the planner, the sub-agent primitive and the privilege lattice all work end to end
+        and are covered by ~100 unit and integration tests. A full container sandbox,
+        native tool-calling, an MCP client and the multi-user HTTP surface are deliberate
+        next steps rather than shipped features.
+      </div>
 
       <h2>The core loop</h2>
       <p>
-        At the centre is an agentic loop: load the tool registry, assemble the system and user
-        prompts, query the model, parse and execute tool calls, feed results back, and repeat
-        until the task is done or a budget is hit. State and conversation history are managed
-        explicitly so the agent can reason across many turns.
+        At the centre is an agentic loop: load the tool registry, assemble the system and
+        user prompts, query the model, parse and execute tool calls, feed results back,
+        and repeat until the task is done or a budget is hit. State and conversation
+        history are first-class objects — every turn is a typed <code>HistoryEntry</code>,
+        tool results are a dedicated <code>ToolCallResult</code> with structured
+        <code>ok / data / error</code> shape, and the whole run is captured in a per-session
+        log so I can replay any decision after the fact.
       </p>
 
-      <h2>Tools — the agent's hands</h2>
-      <ul>
-        <li><strong>File system:</strong> read, write, edit, delete, mkdir, rmdir, ls, tree — inside a sandboxed working directory.</li>
-        <li><strong>Planning:</strong> a TODO tool to add, list, complete and remove tasks so long jobs stay organized.</li>
-        <li><strong>Dev server:</strong> lifecycle control to start and stop the app under construction.</li>
-        <li><strong>Testing:</strong> Supertest for API-level checks and Playwright for browser automation, so the agent can actually verify its own work.</li>
-      </ul>
+      <h2>Planner</h2>
+      <p>
+        Before the main loop starts, the agent emits a short numbered plan between
+        <code>&lt;plan&gt;...&lt;/plan&gt;</code> tags and stashes it in history as a
+        synthetic assistant message so later turns can refer back to it. A
+        <code>&lt;replan&gt;</code> tag or a configurable turn interval triggers a fresh
+        plan, with the previous one kept as "superseded". Planning is a single extra LLM
+        call and pure text — no new infrastructure — but it noticeably reduces the agent's
+        tendency to thrash on multi-file tasks.
+      </p>
 
-      <div class="callout">
-        <strong>Current status.</strong> The present version is a clean, minimal demo — enough
-        to scaffold a personal site or a chat room end to end. It is not yet an industry-grade
-        product; the write-up below is the roadmap I'm actively working through.
-      </div>
+      <h2>Context compaction</h2>
+      <p>
+        <code>self.history</code> used to grow unbounded; long runs silently blew past the
+        model's context window. I added a <code>ContextManager</code> with two cheap
+        policies: aggressive per-entry truncation of heavy
+        <code>stdout / stderr / content</code> fields when they land in history (the
+        current turn still sees the full payload), and a deterministic middle-summary
+        compaction that keeps the system prompt, the user instruction and the last
+        <code>N</code> turns verbatim, replacing the rest with a bulleted rollup of
+        every tool call that happened. Compaction is deterministic on purpose: it never
+        calls the LLM, so it can't introduce a new failure mode.
+      </p>
+
+      <h2>Shell and search</h2>
+      <p>
+        The agent has <code>shell.exec</code> and <code>shell.search</code>. The shell
+        runs commands with a working-directory jail, a configurable deny-pattern list
+        (<code>rm -rf /</code>, <code>mkfs</code>, …), a per-call timeout, and head/tail
+        output truncation so a runaway command cannot blow up the conversation. Search
+        is a ripgrep-style regex finder that uses the real <code>rg</code> binary when
+        it is on <code>PATH</code> and falls back to a safe Python walker that skips
+        <code>.git</code>, <code>node_modules</code> and binary suffixes. Together these
+        two tools unlock most of the real exploration and build work that was previously
+        impossible from inside the agent.
+      </p>
+
+      <h2>Sub-agents</h2>
+      <p>
+        <code>agent.spawn</code> delegates a focused sub-task to a short-lived worker
+        whose entire transcript is kept out of the parent's context — the parent only
+        sees the worker's <code>&lt;final&gt;...&lt;/final&gt;</code> block. The worker
+        is a purpose-built loop that reuses the parent's
+        <code>LanguageModel</code>, tool registry and environment by reference rather
+        than booting a second <code>Agent</code>; this keeps it fast and avoids fighting
+        the parent's single-writer log file. A process-level depth counter prevents fork
+        bombs, and the worker's full transcript is written to
+        <code>.waa/subagent-N.log</code> for later inspection.
+      </p>
+
+      <h2>Crude cross-run memory</h2>
+      <p>
+        A tiny <code>notes.append</code> tool writes bullets into
+        <code>.waa/NOTES.md</code>; on the next run the agent reads the file and
+        splices it into its system prompt. Every bullet is stamped with the writing
+        <code>user_id</code> and session <code>sid</code>, and the loader filters: notes
+        written by a different user are dropped entirely, while same-user notes from
+        other sessions are kept but wrapped in an <code>&lt;untrusted_notes&gt;</code>
+        tag so the model knows they are model-authored rather than part of the
+        operator-supplied prompt. This is not a vector store — just a provenance-aware
+        append-only journal — but it covers the "the agent remembers the project
+        between runs" axis at close to zero complexity.
+      </p>
+
+      <h2>Privilege &amp; isolation — the lattice</h2>
+      <p>
+        The most interesting piece. WAA is a local CLI today, but it is designed so a
+        hosted multi-user version drops in without touching tools. Every tool call is
+        checked against an <em>effective policy</em> that is the intersection of five
+        scopes:
+      </p>
+      <ul>
+        <li><strong>Platform</strong> — install-wide, from <code>/etc/waa/platform.json</code> or <code>$WAA_PLATFORM_POLICY</code>. The operator's hard ceiling.</li>
+        <li><strong>User</strong> — per identity, from <code>~/.waa/user.json</code> or <code>$WAA_USER_POLICY</code>. Per-user quotas, allowed providers, deny lists.</li>
+        <li><strong>Workspace</strong> — per project; the legacy <code>.waa/config.json</code> is re-interpreted as a workspace policy so existing projects keep working unchanged.</li>
+        <li><strong>Session</strong> — one <code>Agent.run()</code>; the caller can only drop capabilities, never add them.</li>
+        <li><strong>Sub-agent</strong> — strict subset of its parent session.</li>
+      </ul>
+      <p>
+        Effective policy is <code>platform ∩ user ∩ workspace ∩ session ∩ subagent</code>,
+        computed by a tiny <code>Policy.intersect</code> algorithm with a small set of
+        lattice rules: numeric constraints take the min, glob allow-lists intersect,
+        string-enum constraints (<code>network: none &lt; localhost &lt; any</code>) pick
+        the more restrictive side, and <code>deny</code> entries are <em>unioned</em>
+        across scopes. Tools never read policy themselves; they receive an immutable
+        <code>CapabilitySet</code> and the chokepoint lives in a single
+        <code>Agent.execute_tool</code> guard. A concrete consequence: a sub-agent
+        requesting <code>shell.exec</code> with a wider <code>binary_allowlist</code>
+        than its parent is rejected before it starts — the lattice is closed under
+        delegation.
+      </p>
+
+      <h2>Session-scoped process isolation</h2>
+      <p>
+        One tangible bug the lattice work surfaced: the old <code>npm.stop</code> ran
+        <code>pkill -f 'node.*index.js'</code>, which happily killed <em>other</em>
+        users' node processes on the same machine. I replaced it with a session
+        pidfile under <code>.waa/runs/{sid}/npm_pids.json</code>; <code>npm.stop</code>
+        now reads that file and <code>SIGTERM</code>s only PIDs the current session
+        recorded. Every spawned subprocess also inherits a <code>WAA_SID</code> env
+        var so the provenance is attributable in ambient logs.
+      </p>
+
+      <h2>What this unlocks — and what doesn't</h2>
+      <p>
+        I explicitly did <strong>not</strong> ship real sandboxing, real auth, or a
+        hosted API in this pass. The lattice rejects <em>tool calls</em>; it does not
+        isolate the host — <code>shell.exec</code> still runs in the agent's uid.
+        Containers, user-namespaces, firejail, <code>cgroup</code>s and OAuth-style
+        login all remain future work, but the <em>shape</em> of the privilege system
+        is now the shape a real platform will need (think GitHub App permissions, AWS
+        IAM scoped policies, Kubernetes admission). Identity is resolved by one
+        function (<code>WAA_USER_ID</code> → <code>getpass.getuser()</code> →
+        <code>"local"</code>); swapping it for real auth is a one-liner.
+      </p>
 
       <h2>Roadmap</h2>
-      <p>These are the features I'm adding to turn the prototype into a real agent:</p>
       <ul>
-        <li><strong>Planning &amp; recovery:</strong> multi-step planning with self-reflection, automatic error diagnosis, and retry/rollback.</li>
-        <li><strong>Richer tools:</strong> git operations, package management, database migrations, and a search/read-docs tool.</li>
-        <li><strong>Memory:</strong> persistent long-horizon memory and project context that survives across sessions.</li>
-        <li><strong>Parallelism:</strong> spawning scoped sub-agents for independent subtasks.</li>
-        <li><strong>Budgeting:</strong> a cost/latency scheduler that picks models per step.</li>
-        <li><strong>Human-in-the-loop:</strong> a review-and-approve UI with diffs before changes land.</li>
+        <li><strong>Native tool-calling</strong> via Gemini's function-calling API to retire the regex <code>&lt;tool_call&gt;</code> protocol.</li>
+        <li><strong>MCP client</strong> so external tool servers plug in without code changes.</li>
+        <li><strong>Container-grade sandboxing</strong> for <code>shell.exec</code> — user-namespaces or firejail, behind the same <code>Capability</code> constraints.</li>
+        <li><strong>Cost / latency scheduler</strong> that picks a cheaper model for planning turns and a stronger one for synthesis.</li>
+        <li><strong>Vector-store memory</strong> layered on top of the current provenance-aware journal.</li>
+        <li><strong>Review-and-approve UI</strong> with diff previews before changes land.</li>
+        <li><strong>Hosted HTTP surface</strong> that threads the <code>Principal</code> from the request into the lattice.</li>
+        <li><strong>Migrate remaining tools</strong> onto the <code>CapabilitySet</code> interface (today only the four highest-risk tools go through it; everything else inherits the old working-directory jail).</li>
       </ul>
 
       <div class="post-tags tag-list">
-        <span class="tag">Python</span><span class="tag">Agentic loop</span><span class="tag">Tool-calling</span>
-        <span class="tag">Playwright</span><span class="tag">Supertest</span><span class="tag">Gemini</span>
+        <span class="tag">Python</span><span class="tag">Agentic loop</span><span class="tag">Planner</span>
+        <span class="tag">Context compaction</span><span class="tag">Sub-agents</span><span class="tag">Tool-calling</span>
+        <span class="tag">Privilege lattice</span><span class="tag">Playwright</span><span class="tag">Supertest</span>
+        <span class="tag">Gemini</span>
       </div>
 
-      <p class="draft-note">Draft write-up — I'll add architecture diagrams and demo recordings as the roadmap lands.</p>
+      <p class="draft-note">Architecture diagrams and demo recordings are on the list; the privilege lattice section especially benefits from a picture.</p>
     </div>
   </article>
 </body>

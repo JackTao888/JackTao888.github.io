@@ -275,27 +275,49 @@
         <article class="project-row reveal">
           <div class="project-num">03</div>
           <div class="project-main">
-            <span class="project-flag">In progress</span>
+            <span class="project-flag">Actively developed</span>
             <h3 class="project-title">WAA — Web-App Agent</h3>
-            <p class="project-tagline">An autonomous coding agent that builds web apps from natural language.</p>
+            <p class="project-tagline">An autonomous coding agent that builds, tests and iterates on real web apps.</p>
             <p class="project-desc">
-              An LLM-powered agent with a full agentic loop: it loads tools, builds prompts,
-              queries the model, executes tool calls and iterates until tests pass. The core
-              gives it sandboxed file-system operations (read / write / edit / tree), TODO
-              planning, a dev-server lifecycle, Supertest API testing and Playwright browser
-              automation — enough to scaffold, run and verify real applications end to end.
+              WAA started as a course prototype and I've since grown it into a substantive
+              agent system. The core is a turn-by-turn agentic loop with a planner,
+              deterministic context compaction, and a tool registry that includes sandboxed
+              file I/O, a ripgrep-backed <code>shell.search</code>, a jailed
+              <code>shell.exec</code> with a deny-list and output cap, a dev-server lifecycle
+              with per-session PID isolation, Supertest and Playwright for API and UI
+              verification, a durable <code>NOTES.md</code> for crude cross-run memory, and
+              an <code>agent.spawn</code> primitive that lets the main agent delegate noisy
+              sub-tasks to short-lived workers whose transcripts stay out of its context.
+            </p>
+            <p class="project-desc">
+              On top of that I designed and shipped a five-scope privilege lattice —
+              <em>platform ∩ user ∩ workspace ∩ session ∩ subagent</em> — with a
+              <code>Capability</code> algebra, JSON-based platform/user/workspace policies,
+              and a single enforcement chokepoint inside <code>Agent.execute_tool</code>.
+              Sub-agents strictly inherit a subset of their parent's capabilities, notes are
+              provenance-stamped with the writing <code>user_id</code> and
+              <code>sid</code> and cross-user bullets are filtered out of future system
+              prompts, and the old host-wide <code>pkill</code> in <code>npm.stop</code> was
+              replaced by a session-scoped pidfile so one user's agent can never kill
+              another's processes. All of this is backed by ~100 unit and integration
+              tests.
             </p>
             <p class="project-roadmap">
-              <strong>Roadmap I'm building toward:</strong> multi-step planning with
-              self-reflection and error recovery, a richer tool registry (git, package
-              management, DB migrations), persistent long-horizon memory, parallel sub-agents,
-              a cost/latency budget scheduler, and a review-and-approve UI — turning the
-              course prototype into a genuinely usable, industry-grade coding agent.
+              <strong>What's next:</strong> native tool-calling via Gemini's function-calling
+              API, an MCP client so external tool servers plug in without code changes,
+              container-grade sandboxing (user-namespaces / firejail) for
+              <code>shell.exec</code>, a per-user cost/latency budget scheduler, a
+              review-and-approve UI with diff previews, and a thin HTTP surface that lets the
+              privilege lattice carry a real multi-user platform.
             </p>
             <div class="project-tags tag-list">
               <span class="tag">Python</span>
               <span class="tag">Agentic loop</span>
+              <span class="tag">Planner</span>
+              <span class="tag">Context compaction</span>
+              <span class="tag">Sub-agents</span>
               <span class="tag">Tool-calling</span>
+              <span class="tag">Privilege lattice</span>
               <span class="tag">Playwright</span>
               <span class="tag">Supertest</span>
               <span class="tag">Gemini</span>
@@ -304,7 +326,13 @@
               <a href="blog/web-app-agent.html" class="link-arrow">Read the write-up →</a>
             </div>
           </div>
-          <div class="project-side"></div>
+          <div class="project-side">
+            <div class="stat-inline">
+              <div class="stat"><div class="stat-num">5</div><div class="stat-label">Privilege scopes</div></div>
+              <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Registered tools</div></div>
+              <div class="stat"><div class="stat-num">~100</div><div class="stat-label">Passing tests</div></div>
+            </div>
+          </div>
         </article>
 
         <!-- Heart Echo -->
